@@ -9,9 +9,8 @@
 	- [Solution folder structure](Solution%20folder-structure)
 - Running the application  
 	- [Building the Docker images](Building%20the%20Docker%20images)  
-	- Running the containers  
-		- [Using DockerCompose](Run%20the%20application%20using%20using%20Docker%20Compose)   
-		- [Using Kubernetes](Run%20the%20application%20using%20Kubernetes)    
+	- [Run using Docker-compose](Run%20the%20application%20using%20using%20Docker%20Compose)   
+	- [Run using Kubernetes](Run%20the%20application%20using%20Kubernetes)    
 	- [Testing the application](Testing%20the%20application)  
 	- [Health Monitoring](Health%20monitoring)  
 	- [Automated Tests](Automated%20tests)
