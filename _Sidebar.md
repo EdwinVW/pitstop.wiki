@@ -12,8 +12,10 @@
 	- [Run using Docker-compose](Run%20the%20application%20using%20using%20Docker%20Compose)   
 	- [Run using Kubernetes](Run%20the%20application%20using%20Kubernetes)    
 	- [Testing the application](Testing%20the%20application)  
-	- [Health Monitoring](Health%20monitoring)  
 	- [Automated Tests](Automated%20tests)
+	- [Resiliency](Resiliency)    
+	- [Automatic database creation](Automatic%20database%20creation)    
+	- [Health Monitoring](Health%20monitoring)  
 - Repository  
 	- [Contributing](Contributing)  
 	- [Disclaimer](Disclaimer)  
