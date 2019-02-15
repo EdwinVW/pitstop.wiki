@@ -14,7 +14,8 @@ You can check whether or not the application was started successfully using the 
 
 It could take some time for pods to get up & running so you could see some other statuses in the list.
 
-## Next steps:
+Next steps:
+- Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
 - See [Logging](Logging "Logging") to learn how to get to the application logging.
 - In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from. 
-- Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
+
