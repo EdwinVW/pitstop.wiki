@@ -5,8 +5,8 @@
 	- [Domain Description](Domain%20description)  
 - Solution
 	- [Solution Architecture](Solution%20Architecture)  
-	- [Technology used](Technology%20used)  
 	- [Solution folder structure](Solution%20folder-structure)
+	- [Technology used](Technology%20used)  
 - Running the application  
 	- [Building the Docker images](Building%20the%20Docker%20images)  
 	- [Run using Docker-compose](Run%20the%20application%20using%20using%20Docker%20Compose)   
