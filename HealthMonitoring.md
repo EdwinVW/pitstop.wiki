@@ -1,4 +1,3 @@
-## Health-monitoring
 Every API service and the web-application are equipped with a health-monitoring end-point. You can check the health of the service by doing an HTTP request to the health-check URL (`/hc`):
 
 ![](img/health-check-browser.png) 

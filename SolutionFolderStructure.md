@@ -1,4 +1,3 @@
-## Solution Folder structure
 The Visual Studio solution contains several files and folders. Most folders correspond to a component in the solution architecture. Look there for an in-depth description of the functionality of a component.
 
 - **Solution items**

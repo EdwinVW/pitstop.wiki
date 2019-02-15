@@ -1,4 +1,3 @@
-## Automated tests
 The Pitstop solution contains 2 types of tests: unit-tests and UI tests. 
 
 Unit-tests exist for the WorkshopManagementAPI (core domain) and are situated in the *WorkshopManagement.UnitTests* project. There are tests for the domain classes and for the command-handlers. You can run the tests by executing the following steps:

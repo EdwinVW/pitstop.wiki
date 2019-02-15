@@ -1,4 +1,3 @@
-## Technology
 This chapter describes the technology and libraries used to build this application. I'm not going to describe in detail how the different components work. For that I refer you to the documentation of each component on the Internet.
 
 **.NET Core & ASP.NET Core**  
