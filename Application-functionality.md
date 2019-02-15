@@ -1,4 +1,4 @@
-The application targets the employees of PitStop and supports their daily tasks. It should offer the following functionality:
+The application targets the employees of Pitstop and supports their daily tasks. It should offer the following functionality:
 
 - Manage customers
 - Manage vehicles
