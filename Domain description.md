@@ -1,6 +1,6 @@
 This describes the domain of the Pitstop application.
  
-### Context-map
+## Context-map
 I've created a context-map that describes the bounded contexts (DDD) within the system and the relationships between them:
 
 ![Context-map](img/contextmap.png)
@@ -13,7 +13,7 @@ With every relationship I've specified which side of the relationship is Upstrea
 
 So for instance: vehicles are registered and maintained in the Vehicle Management bounded-context. But within the Workshop Management bounded-context, we need to have some vehicle information to be able to operate - even when the Vehicle service is offline (autonomy is very important in a Microservices architecture). So Vehicle information is cached within the Workshop Management bounded-context. This cache is kept up-to-date by handling events that are being published by the Vehicle Management bounded-context. 
 
-#### Domain objects
+### Domain objects
 The application uses the following domain-objects:
 
 | Name             | Description                                                                                                   |

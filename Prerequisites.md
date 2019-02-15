@@ -6,6 +6,16 @@ Increase the amount of memory dedicated to Docker to at least 4 GB. You can do t
 
 ![](img/docker-resources.png) 
 
+## Additional prerequisites for running on Kubernetes
+If you want to use Kubernetes to run the Pitstop application, you need a Kubernetes cluster to run it on. Fortunately, Docker Desktop offers a way to run Kubernetes locally on your machine.
 
-### Additional prerequisites for running on Kubernetes
+To enable Kubernetes, check the *Enable Kubernetes* check-box on the *Kubernetes* tab of the Docker settings dialog:
+
+![](img/docker-kubernetes.png)
+
+You will an indication that Kubernetes is running on the settings dialog:
+
+![](img/docker-kubernetes-running.png)
+
+## Additional prerequisites for using Istio as service-mesh
 **Work in progress**

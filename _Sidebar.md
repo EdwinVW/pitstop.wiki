@@ -15,6 +15,7 @@
 	- [Testing the application](Testing%20the%20application)  
 	- [Automated Tests](Automated%20tests)
 	- [Resiliency](Resiliency)    
+	- [Logging](Logging)  
 	- [Automatic database creation](Automatic%20database%20creation)    
 	- [Health Monitoring](Health%20monitoring)  
 - Repository  
