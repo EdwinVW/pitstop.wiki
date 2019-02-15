@@ -1,3 +1,4 @@
+**Table of contents**  
 [Application functionality](Functionality)  
 [Domain Description](Domain)  
 [Solution Architecture](SolutionArchitecture)  
