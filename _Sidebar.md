@@ -1,16 +1,20 @@
 **Table of contents**  
-- [Startpage](Home)  
-- [Application functionality](Functionality)  
-- [Domain Description](Domain description)  
-- [Solution Architecture](Solution%20Architecture)  
-- [Technology used](Technology%20used)  
-- [Solution folder structure](Solution%20folder-structure)  
-- [Building the Docker images](Building%20the%20Docker%20images)  
-- Run the application  
-  - [Using DockerCompose](Run%20the%20application%20using%20using%20Docker%20Compose)   
-  - [Using Kubernetes](Run%20the%20application%20using%20Kubernetes)    
-- [Testing the application](Testing%20the%20application)  
-- [Health Monitoring](Health%20monitoring)  
-- [Automated Tests](Automated%20tests)  
-- [Contributing](Contributing)  
-- [Disclaimer](Disclaimer)  
+- [Startpage](Home) 
+- Functionality
+	- [Application functionality](Application%20functionality)  
+	- [Domain Description](Domain%20description)  
+- Solution
+	- [Solution Architecture](Solution%20Architecture)  
+	- [Technology used](Technology%20used)  
+	- [Solution folder structure](Solution%20folder-structure)
+- Running the application  
+	- [Building the Docker images](Building%20the%20Docker%20images)  
+	- Running the containers  
+		- [Using DockerCompose](Run%20the%20application%20using%20using%20Docker%20Compose)   
+		- [Using Kubernetes](Run%20the%20application%20using%20Kubernetes)    
+	- [Testing the application](Testing%20the%20application)  
+	- [Health Monitoring](Health%20monitoring)  
+	- [Automated Tests](Automated%20tests)
+- Repository  
+	- [Contributing](Contributing)  
+	- [Disclaimer](Disclaimer)  
