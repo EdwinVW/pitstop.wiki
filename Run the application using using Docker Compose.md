@@ -1,4 +1,6 @@
-This will describe how to run the Pitstop solution using Docker-Compose.
+This will describe how to run the Pitstop solution using Docker-Compose.  
+
+> Make sure your have satisfied the [Prerequisites](Prerequisites) and you have built all the Docker images as described in [Building the Docker images](Building%20the%20Docker%20images). You can also pull the images from the Pitstop repo available in Docker Hub.
 
 Open up a Powershell window and go to the `Pitstop/src` folder. Then issue the following command: `docker-compose up`. This will start the solution with a single instance of the API services. You can also use the *StartSolution.ps1* / *StartSolution.sh* scripts to start the solution.
 
