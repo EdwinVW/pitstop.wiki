@@ -9,6 +9,12 @@ For the *CustomerManagementAPI* and the *VehicleManagementAPI* database-access i
 **Docker**  
 Every service within the system and all infrastructural components (database, message-broker, mail-server) are run in a Docker container. In this solution, only Linux based containers are used. Docker Compose is used to compose the application and connect all the components. See [https://www.docker.com/](https://www.docker.com/ "Docker web-site") for more info.
 
+**Kubernetes**  
+Kubernetes is an alternative to Docker-Compose. It is a container orchestrator that can be used to deploy the containers on a (multi-machine) cluster and manage the entire solution. See [https://kubernetes.io/](https://kubernetes.io/ "Kubernetes web-site") for more info.
+
+**Istio**  
+Istio is used to build a service-mesh for the entire Pitstop application. It is an add-on for Kubernetes to handle all kinds of deployment scenario's (canary releasing, A/B testing, zero downtime deployments, etcetera) See [https://istio.io/](https://istio.io/ "Istio web-site") for more info.
+
 **RabbitMQ**  
 RabbitMQ is used as message-broker. I use a default RabbitMQ Docker image (including management) from Docker Hub (`rabbitmq:3-management`). See [https://www.rabbitmq.com/](https://www.rabbitmq.com/ "RabbitMQ web-site") for more info.
 

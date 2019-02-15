@@ -13,6 +13,7 @@ The Visual Studio solution contains several files and folders. Most folders corr
 - **CustomerManagementAPI** : the Web API for managing customer data ("CRM").
 - **Infrastructure.Messaging** - an infrastructural library that offers messaging capabilities using 	RabbitMQ. 
 - **InvoiceService** - the service that sends invoices for executed maintenance.
+- **K8S** - the scripts for running the application using Kubernetes.
 - **NotificationService** - the service that sends customers a notification when they have an appointment.
 - **TimeService** - the service that lets "the world" know a certain period of time has passed. The current implementation only supports days. 
 - **UITest** - UI tests (using Selenium) for integration-/regression-testing.
