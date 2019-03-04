@@ -18,4 +18,6 @@ You will an indication that Kubernetes is running on the settings dialog:
 ![](img/docker-kubernetes-running.png)
 
 ## Additional prerequisites for using Istio as service-mesh
-**Work in progress**
+I'm still working on the documentation of running the application using Istio. All the scripts are available in the repo, so you can run the application with Istio. I have tested everything with Istio version 1.0.5 and I have not upgraded to the latest version of Istio. Please take this into consideration if you want to play around with Istio.
+
+To install Istio 1.0.5 on your Kubernetes cluster, follow [the description](https://istio.io/docs/setup/kubernetes/helm-install/) on the Istio website.
