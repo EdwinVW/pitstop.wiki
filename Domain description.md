@@ -3,7 +3,9 @@ This describes the domain of the Pitstop application.
 ## Context-map
 I've created a context-map that describes the bounded contexts (DDD) within the system and the relationships between them:
 
-![Context-map](img/contextmap.png)
+[![](img/contextmap.png)](img/contextmap.png)
+
+*(Click the image to zoom)*
 
 The application uses the following domain-objects:
 
