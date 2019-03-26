@@ -1,6 +1,6 @@
 The application targets the employees of Pitstop and supports their daily tasks. It should offer the following functionality:
 
-- Manage customers
+- Manage customers.
 - Manage vehicles owned by customers.
 - Manage the workshop-planning. A workshop-planning is a set of maintenance-jobs that are planned on a certain day. Each maintenance-job represents the work that has to be performed on 1 vehicle.  
 - Sending notifications to customers if their vehicle is scheduled for a maintenance-job. 
