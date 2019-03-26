@@ -1,11 +1,9 @@
 The application targets the employees of Pitstop and supports their daily tasks. It should offer the following functionality:
 
 - Manage customers
-- Manage vehicles
-- Manage the workshop (planning)
-- Manage inventory (products and parts)
-- Sales (direct sales of products and parts)
-- Sending invoices to customers
-- Sending notifications to customers 
+- Manage vehicles owned by customers.
+- Manage the workshop-planning. A workshop-planning is a set of maintenance-jobs that are planned on a certain day. Each maintenance-job represents the work that has to be performed on 1 vehicle.  
+- Sending notifications to customers if their vehicle is scheduled for a maintenance-job. 
+- Sending invoices to customers for finished maintenance-jobs.
 
-The functionality of this application is not very complex. This is intentional because the primary goal is to demonstrate several Web-Scale Architecture concepts like: Microservices, CQRS, Event Sourcing, Domain Driven Design (DDD), and Eventual Consistency.
+The domain and functionality of this application is not very complex. You can only add new items and updating or deleting items is not implemented. This is fully intentional because the primary goal of this sample solution is to focus on the architectural concepts and not the functional depth of the application.
