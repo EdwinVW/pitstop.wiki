@@ -30,3 +30,5 @@ The following URLs can be used:
 | CustomerManagement | [http://localhost:5100/swagger](http://localhost:5100/swagger) |
 | VehicleManagement  | [http://localhost:5000/swagger](http://localhost:5000/swagger) |
 | WorkshopManagement | [http://localhost:5200/swagger](http://localhost:5200/swagger) |
+
+> This way of running the application is only possible if you run 1 instance of each service. If you run more than one instance, this will result in an error because multiple instances would be exposed on the same port on localhost.
