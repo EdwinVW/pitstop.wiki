@@ -19,7 +19,7 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the following Ku
 | invoiceservice.yaml | Creates the InvoiceService deployment |
 | timeservice.yaml | Creates the TimeService deployment |
 | notificationservice.yaml | Creates the NotificationService deployment |
-| workshopmanagementeventhandler.yaml | Creates the WorkshopManagementEvehtHandler deployment |
+| workshopmanagementeventhandler.yaml | Creates the WorkshopManagementEventHandler deployment |
 | auditlogservice.yaml | Creates the AuditLogService deployment |
 | customermanagementapi-v1.yaml | Creates the CustomerManagement v1 deployment |
 | customermanagementapi-svc.yaml | Creates the CustomerManagement v1 service |
