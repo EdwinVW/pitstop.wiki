@@ -10,7 +10,7 @@
 - Running the application  
 	- [Prerequisites](Prerequisites)  
 	- [Building the Docker images](Building%20the%20Docker%20images)  
-	- [Run using Docker-compose](Run%20the%20application%20using%20using%20Docker%20Compose)   
+	- [Run using Docker-compose](Run%20the%20application%20using%20Docker%20Compose)   
 	- [Run using Kubernetes](Run%20the%20application%20using%20Kubernetes)    
 	- [Testing the application](Testing%20the%20application)  
 	- [Automated Tests](Automated%20tests)
