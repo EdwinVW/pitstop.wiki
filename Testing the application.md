@@ -1,3 +1,5 @@
+In order to test the application, make sure the application is running.
+
 To test the application you need to open the following web-pages:
 
 - The RabbitMQ management dashboard: [http://localhost:15672](http://localhost:15672).   
