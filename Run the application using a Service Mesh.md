@@ -116,11 +116,106 @@ See the [Istio Kiali documentation](https://istio.io/docs/tasks/telemetry/kiali/
 #### Using Istio for intelligent traffic routing
 You can use Istio for routing traffic through you app components. This enables all kinds of interesting scenarios often wanted in DevOps situations, some of which are:
 
+- Dark releasing
 - Canary releasing
 - A/B testing
 - Chaos engineering for testing resiliency
 
-If you want to see how you can leverage Istio to enable these kinds of scenarios using the Pitstop application, watch the [dotnetFlix video](https://youtu.be/YJZGh53-on8) I recorded about this. In this video I will show you how to do this using scripts that are available in the Pitstop repo.
+In order to experiment with some of these capabilities, I've added a v2 of the CustomerManagementAPI service to Pitstop. This version will return an additional field in the customer-data that indicates the customer loyalty-status based on historical sales (bronze, silver or gold). The web-app has been altered to be able to show this information on the customer details screen. A medal is shown indicating the loyalty-status.
+
+In the next couple of steps you will use Istio to release the v2 into "production" gradually. Make sure you have the application running as described above.
+
+##### Start load-test
+In order to test the traffic-routing capabilities of Istio, we will start a load-test that automatically sends requests to the web-app. When a tab is opened, a requests will be sent to the corresponding API service to get the list of items (customers, vehicles and maintenance-jobs). The load-test will hit these tabs with random intervals to simulate end-users using the web-app,
+
+If you haven't added any data into the Pitstop web-app, first you need to do that:
+
+1. Open a browser and open the Pitsop web-app (http://localhost:7000).
+2. Add a random customer.
+3. Add a random vehicle.
+4. Add a maintenance-job for the added vehicle. 
+
+Execute the following steps to start the load-test.
+
+1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+2. Start the load-test by execuitng the command: `start-loadtest lt`.
+
+The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `k8s` folder in parallel with random intervals. 
+
+##### Open Kiali
+In order to see what's going on in our cluster, we will use Kiali. Execute the following steps to open the Kiali graph:
+
+1. Open a browser and navigate to [http://localhost:20001/kiali/console](http://localhost:20001/kiali/console). When you are prompted to login, use user-name: `kiali-admin` and password: `kiali-admin-password`.
+2. Select *Traffic Animation* from the *Display* drop-down. You will see the traffic from the load-test flowing though the components.
+3. Select *Requests percentage* in the *edge-labels* drop-down. You will actually see the percentages of traffic flowing through the application.
+
+Leave the Kiali graph open, we will revisit this screen regularly in the next steps.
+
+##### Deploying CustomerManagementAPI v2 
+In order to deploy v2 of the CustomerManagementAPI, execute the following steps:
+
+1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+2. Deploy the V2 deployment using kubectl: `kubectl apply -f customermanagementapi-v2-istio.yaml`.
+3. Open the Kiali graph and wait until the CustomerManagementAPI v2 deployment appears. You will see some traffic from v2 to the database. This is the CustomerManagementAPI checking whether the necessary database and tables are available in the database. After some time the traffic from v2 will stop.
+
+Why is no traffic flowing to v2 you might ask yourself. Well, this is because this CustomerManagementAPI service explicitly uses 'version: v1' in its label selector:
+
+```
+  selector:
+    system: pitstop
+    app: customermanagementapi
+    version: v1
+``` 
+
+This means it will only forward traffic to v1. We will change this later.  
+
+##### Dark releasing CustomerManagementAPI v2
+By executing the previous step, you've basically dark-released CustomerManagementAPI v2. It is running in the cluster but takes no traffic and does nothing yet. Wouldn't it be valuable if we could send some traffic to v2 and monitor its behavior using the monitoring capabilities of Istio - without impacting any end-users!? Well, this is possible. 
+
+Istio offers so called 'virtual services'. A virtual service can be applied to a Kubernetes service and conceptually overlay it. It can than augment the behavior of the service and shape the traffic going through it. One thing a virtual service can do is mirror traffic coming into a service onto a deployment. The nice thing about this, is that the deployment will receive actual user-traffic, but no responses are sent back to the end-user. They won't even notice an additional version is deployed. 
+
+> Always be cautious of any side-effects caused by a component that you dark release! If that component alters data in a back-end system or database, this could obviously impact the end-user. One solution could be to point the dark released component to a different test back-end system or database during the tests. In our case, we will only test queries so this is not an issue.   
+
+Execute the following steps to enable mirroring of traffic to CustomerManagementAPI V2:
+
+1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+2. Deploy the virtual service that mirrors traffic using kubectl: `kubectl apply -f customermanagementapi-mirror.yaml`. Check out the yaml file to see how this is defined. 
+3. Watch the graph in Kiali. You will not see any traffic to or from CustomerManagementAPI v2. This is because the underlying Kubernetes service is still only routing traffic to v1. We will change that now.  
+3. Remove the `version: v1` from the `customermanagementapi-svc.yaml` file so it looks like this: 
+```
+  selector:
+    system: pitstop
+    app: customermanagementapi
+```
+4. Save the file and apply it to the Kubernetes cluster using kubetcl: `kubectl apply -f customermanagementapi-svc.yaml`.
+5. Check the Kiali graph and notice traffic flowing from the CustomerManagementAPI v2 deployment to the back-end database. Also notice that there's not traffic between the CustomerManagementAPI service and the v2 deployment.
+
+You've now dark-released CustomerManagementAPI v2! If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will not see a medal indicating the customer's loyalty-status (you can refresh a couple of times). This is because no responses flow back from the CustomerManagementAPI v2 to the end-user. 
+
+##### Canary releasing CustomerManagementAPI v2
+Now that we know the CustomerManagementAPI v2 can handle traffic without any errors showing up, we want to canary release it. This means we will actually make sure traffic from the end-users is sent to v2 and responses are sent back. But because we're not 100% sure the service doesn't have any bugs, we want to release it to a small selection of the end-users. This ensures that when it does have some bug that has impact on end-users, only a small percentage of the users are impacted.
+
+To test this with Pitstop, we want to send 10% of traffic to CustomerManagementAPI v2 and 90% to CustomerManagementAPI v1. Execute the following steps to canary-release the CustomerManagementAPI v2: 
+
+1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+2. Deploy the virtual service using kubectl: `kubectl apply -f customermanagementapi-canary.yaml`. Check out the yaml file to see how this is defined. Notice that the name of the virtual service is equal to that used in the mirroring scenario. By doing this, we simply replace the mirroring behavior with the load-balancing behavior.
+3. Watch the graph in Kiali. You will see traffic flowing to both CustomerManagementAPI v1 and v2.
+4. If you wait for some time, the traffic division will actually reach 90% to v1 and 10% to v2. 
+
+You've now canary-released CustomerManagementAPI v2! If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will occasionally see a medal indicating the customer's loyalty-status (you have to refresh a couple of times).
+
+##### Full release CustomerManagementAPI v2
+If you're convinced that the v2 does not introduce any issues, you can fully release it into production. To do this, we simply can remove the Istio virtual service. Do this by executing the following steps:
+
+1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+2. Remove the Istio virtual service using kubectl: `kubectl delete virtualservice customermanagementapi -n pitstop`.
+
+By deleting the Istio virtual service, the underlying Kubernetes service will resume its standard behavior. This is load-balacing round-robin over all the connected deployments (based on the label selector). Because this does not include the `version` label anymore, traffic will be load-balanced between v1 and v2 equally (50% / 50%). If you look at the graph in Kiali you can see the percentages (if you have selected `Requests percentage` in the edge-labels drop-down).
+
+If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will see a medal indicating the customer's loyalty-status in about 50% of the time (you have to refresh a couple of times).
 
 ## Stopping the application
 To stop all the Pitstop components, execute the script `stop-all.ps1` or `stop-all.sh`. This script will use kubectl to delete all the Pitstop components from the cluster. Give all the pods some time to terminate. You can check whether or not everything has been deleted by getting all components in the Pitstop namespace: `kubectl get pods -n pitstop`.
+
+## Videos
+If you want to see what I've described here in action, watch the [dotnetFlix video](https://youtu.be/YJZGh53-on8) I've recorded about this or [the recording of my talk about this at DotNext St. Petersburg in May 2019](https://youtu.be/qWUINCZHs6E).
