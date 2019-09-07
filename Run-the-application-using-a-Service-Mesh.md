@@ -27,7 +27,7 @@ You can install Istio in 2 ways:
 2. Create the Istio namespace: `kubectl create namespace istio-system`.
 3. Create a secret for Kiali (more on that later): `kubectl apply -f .\kiali-secret.yaml`.
 5. Install the istio CRDs: `kubectl apply -f istio-crds.yaml`.
-6. Wait for the CRDs to install before continuing with the next step. With the command `kubectl get crds | Select-String ".istio.io" | measure-object -line` (or `kubectl get crds | grep 'istio.io\|certmanager.k8s.io' | wc -l` on Linux) you can check which CRDs are installed. If everything is installed, this should yield 53 lines. 
+6. Wait for the CRDs to install before continuing with the next step. With the command `kubectl get crds | Select-String ".istio.io" | measure-object -line` (or `kubectl get crds | grep 'istio.io\|certmanager.k8s.io' | wc -l` on Linux) you can check which CRDs are installed. If everything is installed, this should yield 23 lines. 
 8. Install the Istio control-plane: `kubectl apply -f .\istio.yaml`.
 9. Check whether or not all Isio control-plane pods are running or completed: `kubectl get pods -n istio-system`. Off course you can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
 
@@ -41,7 +41,7 @@ Now execute the following steps to install Istio on your Kubernetes cluster:
 3. Create a secret for Kiali (more on that later): `kubectl apply -f .\kiali-secret.yaml`.
 4. Create a yaml file for installing the Istio CRDs using Helm: `helm template D:\Tools\Istio\install\kubernetes\helm\istio-init --name istio-init --namespace istio-system > istio-crds.yaml`.
 5. Install the istio CRDs: `kubectl apply -f istio-crds.yaml`.
-6. Wait for the CRDs to install before continuing with the next step. With the command `kubectl get crds | Select-String ".istio.io" | measure-object -line` (or `kubectl get crds | grep 'istio.io\|certmanager.k8s.io' | wc -l` on Linux) you can check which CRDs are installed. If everything is installed, this should yield 53 lines. 
+6. Wait for the CRDs to install before continuing with the next step. With the command `kubectl get crds | Select-String ".istio.io" | measure-object -line` (or `kubectl get crds | grep 'istio.io\|certmanager.k8s.io' | wc -l` on Linux) you can check which CRDs are installed. If everything is installed, this should yield 23 lines. 
 7. Create a yaml file for installing the Istio control-plane using Helm: `helm template D:\Tools\Istio\install\kubernetes\helm\istio --name istio --namespace istio-system --set grafana.enabled=true --set kiali.enabled=true --set tracing.enabled=true > istio.yaml`.
 8. Install the Istio control-plane: `kubectl apply -f .\istio.yaml`.
 9. Check whether or not all Isio control-plane pods are running or completed: `kubectl get pods -n istio-system`. Off course you can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
