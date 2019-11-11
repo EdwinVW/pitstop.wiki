@@ -10,7 +10,6 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
     - **StartSolution.ps1** / **StartSolution.sh** : run the project in the background, and start tailing the logs for all the containers. You can crtl-c from viewing the logs, and the the containers keep running.
     - **StartSolutionWithLocalAPIs.ps1** / **StartSolutionWithLocalAPIs.sh** : run the project in the background and publish the ports of the API services to `localhost` for easy acces to their swagger UI. When using this script, scaling API services to multiple instances is not supported (a port can only be exposed once on `localhost`).
 	- **StopAndRemoveAllContainers.ps1** / **StopAndRemoveAllContainers.sh** : stops and removes all containers.
-	- **nuget.config** : config file for NuGet containing the NuGet feeds used by the solution.
 - **Folders**
 	- **AuditlogService** : the AuditLog service.
 	- **CustomerManagementAPI** : the Web API for managing customer data ("CRM").
