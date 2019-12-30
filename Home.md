@@ -8,6 +8,12 @@ The primary goal of this sample is to demonstrate several software-architecture 
 * Domain Driven Design (DDD)  
 * Eventual Consistency  
 
+and how to use container-technologies like:
+- Docker
+- Kubernetes
+- Istio (service-mesh)
+- Linkerd (service-mesh)
+
 ![](img/pitstop-garage.png)
 
 > This is an actual garage somewhere in Dresden Germany. Thanks to Thomas Moerkerken for the picture!
