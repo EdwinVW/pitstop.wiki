@@ -14,7 +14,7 @@ The application uses the following domain-objects:
 | Vehicle          | Represents a vehicle.                                                                                         |
 | Customer         | Represents a customer that owns one or more vehicles.                                                         |
 | WorkshopPlanning | Represents the planning for the workshop during a single day. A planning contains 0 or more maintenance jobs. |
-| MaintenanceJob   | Represents a job to executed on a single vehicle.                                                             |
+| MaintenanceJob   | Represents a job to be executed on a single vehicle.                                                             |
 | Product          | Represents a product (or part) that is used when executing a maintenance job or sold directly to a customer.  |
 | Sale             | Represents a direct sale of a product to a customer (not related to a maintenance job).                       |
 | Notification     | Represents a notification sent to a customer as a reminder for a maintenance job.                             |
