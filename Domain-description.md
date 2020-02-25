@@ -1,7 +1,14 @@
 This describes the domain of the Pitstop application.
- 
+
+## Event-storming session
+[Event-storming](https://www.eventstorming.com) is a workshop technique introduced by Alberto Brandolini that will help you to make sense of complex domains and (amongst other things) design event-driven software for such a domain. Although the Pitstop domain is not hat complex, I did use event-storming to analyse it. I have captured the result using Miro, a digital white-boarding tool ([https://miro.com](https://miro.com)):
+
+[![Event-storming result](img/event-storming-result.png)](img/event-storming-result.png)
+
+> In a real-world project, an event-storming session should obviously be a collaboration between the development team and business domain-experts.
+
 ## Context-map
-I've created a context-map that describes the bounded contexts (DDD) within the system and the relationships between them:
+Using the result of the event-storming session, I've created a context-map that describes the bounded contexts (DDD term) within the system and the relationships between them:
 
 [![Context map](img/contextmap.png)](img/contextmap.png)
 
@@ -27,3 +34,4 @@ I've decided to leave support for Inventory Management (Products) and Sales out 
 With every relationship I've specified which side of the relationship is Upstream (U) and which side is Downstream (D). Using these indications you can figure out which bounded-context in the system is the system of record (source of truth) for a certain piece of information. We call that side the upstream side. This side dictates the schema of the data and always holds the latest version of the data (the "truth"). The downstream side has to follow and use some approach to make sure it can use (and optionally cache) the data from the upstream system. 
 
 So for instance: vehicles are registered and maintained in the Vehicle Management bounded-context. But within the Workshop Management bounded-context, we need to have some vehicle information to be able to operate - even when the Vehicle service is offline (autonomy is very important in a Microservices architecture). So Vehicle information is cached within the Workshop Management bounded-context. This cache is kept up-to-date by handling events that are being published by the Vehicle Management bounded-context. 
+
