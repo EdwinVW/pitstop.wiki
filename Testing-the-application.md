@@ -2,6 +2,8 @@ In order to test the application, make sure the application is running.
 
 To test the application you need to open the following web-pages:
 
+> Use different ports (described below) when running on Kubernetes.
+
 - The RabbitMQ management dashboard: [http://localhost:15672](http://localhost:15672) (or [http://localhost:30001](http://localhost:30001) when running on Kubernetes).   
    Username: rabbitmquser  
    Password: DEBmbwkSrzy9D1T9cJfa
@@ -11,6 +13,16 @@ To test the application you need to open the following web-pages:
 - The PitStop web-application: [http://localhost:7000](http://localhost:7000).
 
 - The Seq logging console: [http://localhost:5341](http://localhost:5341) (or [http://localhost:30003](http://localhost:30003) when running on Kubernetes).
+
+When running on Kubernetes, the infrastructure services run on different ports, you have to use the following URLs:
+
+- The RabbitMQ management dashboard: [http://localhost:30001](http://localhost:30001).   
+   Username: rabbitmquser  
+   Password: DEBmbwkSrzy9D1T9cJfa
+
+- The MailDev inbox: [http://localhost:30002](http://localhost:30002) when running on Kubernetes.
+
+- The Seq logging console: [http://localhost:30003](http://localhost:30003).
 
 Now you can follow the following scenario (make sure you fill all the fields in the entry-forms):
 
