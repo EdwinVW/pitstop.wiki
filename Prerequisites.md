@@ -2,7 +2,7 @@ This describes the prerequisites for running the application locally on your mac
  
 Make sure you have the latest version of [Docker Desktop](https://www.docker.com/products/docker-desktop "Docker Desktop") installed and running smoothly on your machine. This sample only uses Linux based containers. Also make sure everything is configured correctly in order to pull Docker images from the public Docker hub.
 
-Increase the amount of memory dedicated to Docker to at least 4 GB. You can do this on the *Advanced* tab of the Docker settings dialog:
+To run everything on 1 machine, you need to make sure enough resources (CPU and memory) are available for Docker. Increase the number of CPUs to at least 4 and the amount of memory to at least 5 GB. You can do this on the *Advanced* tab of the Docker settings dialog:
 
 ![](img/docker-resources.png) 
 
@@ -13,7 +13,7 @@ To enable Kubernetes, check the *Enable Kubernetes* check-box on the *Kubernetes
 
 ![](img/docker-kubernetes.png)
 
-You will an indication that Kubernetes is running on the settings dialog:
+You will an indication that Kubernetes is running on the bottom bar of the settings dialog:
 
 ![](img/docker-kubernetes-running.png)
 
