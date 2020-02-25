@@ -5,6 +5,8 @@ This describes the domain of the Pitstop application.
 
 [![Event-storming result](img/event-storming-result.png)](img/event-storming-result.png)
 
+*(Ctrl-click the image to open a full-size version in a separate tab)*
+
 > In a real-world project, an event-storming session should obviously be a collaboration between the development team and business domain-experts.
 
 ## Context-map
@@ -12,7 +14,7 @@ Using the result of the event-storming session, I've created a context-map that 
 
 [![Context map](img/contextmap.png)](img/contextmap.png)
 
-*(Click the image to zoom)*
+*(Ctrl-click the image to open a full-size version in a separate tab)*
 
 The application uses the following domain-objects:
 
