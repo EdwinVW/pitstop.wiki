@@ -12,7 +12,7 @@ To test the application you need to open the following web-pages:
 When running on Kubernetes, the infrastructure services run on different ports, you have to use the following URLs:
 
 - The RabbitMQ management dashboard: [http://localhost:30001](http://localhost:30001).   
-- The MailDev inbox: [http://localhost:30002](http://localhost:30002) when running on Kubernetes.
+- The MailDev inbox: [http://localhost:30002](http://localhost:30002).
 - The Seq logging console: [http://localhost:30003](http://localhost:30003).
 
 To log into the RabbitMQ dashboard, use the following credentials:  
