@@ -15,9 +15,9 @@ When running on Kubernetes, the infrastructure services run on different ports, 
 - The MailDev inbox: [http://localhost:30002](http://localhost:30002) when running on Kubernetes.
 - The Seq logging console: [http://localhost:30003](http://localhost:30003).
 
-To log into the RabbitMQ dashboard, use the following credentials:
-   Username: rabbitmquser  
-   Password: DEBmbwkSrzy9D1T9cJfa
+To log into the RabbitMQ dashboard, use the following credentials:  
+- Username: rabbitmquser  
+- Password: DEBmbwkSrzy9D1T9cJfa  
 
 Now you can follow the following scenario (make sure you fill all the fields in the entry-forms):
 
