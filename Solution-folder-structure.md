@@ -15,8 +15,11 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 	- **CustomerManagementAPI** : the Web API for managing customer data ("CRM").
 	- **Infrastructure.Messaging** - an infrastructural library that offers messaging capabilities using 	RabbitMQ. 
 	- **InvoiceService** - the service that sends invoices for executed maintenance.
-	- **K8S** - the scripts for running the application using Kubernetes.
+	- **K8S** - the scripts for running the application using Kubernetes.  
+            - **Istio** - scripts for running the application with an Istio service-mesh on Kubernetes.  
+            - **Linkerd** - scripts for rnuning the application with an Linkerd service-mesh on Kubernetes.  
 	- **NotificationService** - the service that sends customers a notification when they have an appointment.
+	- **TestUtils** - utilities used in Unit- and UI-tests.
 	- **TimeService** - the service that lets "the world" know a certain period of time has passed. The current implementation only supports days. 
 	- **UITest** - UI tests (using Selenium) for integration-/regression-testing.
 	- **VehicleManagementAPI** - the Web API for managing vehicle data.
