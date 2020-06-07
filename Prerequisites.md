@@ -17,7 +17,7 @@ You will an indication that Kubernetes is running on the bottom bar of the setti
 
 ![](img/docker-kubernetes-running.png)
 
-## Additional prerequisites for using Istio as service-mesh
-All the scripts for running the application using Istio are available in the repo, so you can run the application with an Istio service mesh. I have tested everything with Istio version 1.2. Please take this into consideration if you want to play around with it.
+> Make sure you are running at least **version 1.16.5** of Kubernetes
 
-To install Istio on your Kubernetes cluster, follow [the description](https://istio.io/docs/setup/kubernetes/helm-install/) on the Istio website.
+## Additional prerequisites for using Istio as service-mesh
+All the scripts for running the application using Istio are available in the repo, so you can run the application with an Istio service mesh. In the description of how to run Pitstop using a service-mesh, 

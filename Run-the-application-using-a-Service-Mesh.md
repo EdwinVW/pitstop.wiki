@@ -16,41 +16,29 @@ There are several service mesh implementations available, but for Pitsop I've ev
 ### Istio
 Istio is an open-source service mesh implementation that runs on Kubernetes (among others). See [https://istio.io](https://istio.io) for more information.
 
-### Installing Istio
-You can install Istio in 2 ways:
+#### Download the Istio CLI
+1. Download Istio **version 1.6.1** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.6.1).
+2. Extract the archive into a folder.
+3. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
 
-- Method 1: With the scripts supplied with Pistop. I keep these scripts up-to-date with the latest Istio release as good as possible. But this could lag a bit behind when a new version of Istio is released.
-- Method 2: From scratch using the latest versions of Istio and Helm. This will ensure you're running the latest version of Istio. 
-
-#### Method 1
-1. Open a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo.
-2. Create the Istio namespace: `kubectl create namespace istio-system`.
-3. Create a secret for Kiali (more on that later): `kubectl apply -f .\kiali-secret.yaml`.
-5. Install the istio CRDs: `kubectl apply -f istio-crds.yaml`.
-6. Wait for the CRDs to install before continuing with the next step. With the command `kubectl get crds | Select-String ".istio.io" | measure-object -line` (or `kubectl get crds | grep 'istio.io\|certmanager.k8s.io' | wc -l` on Linux) you can check which CRDs are installed. If everything is installed, this should yield 23 lines. 
-8. Install the Istio control-plane: `kubectl apply -f .\istio.yaml`.
-9. Check whether or not all Isio control-plane pods are running or completed: `kubectl get pods -n istio-system`. Off course you can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
-
-#### Method 2 
-Download Istio from the [istio web-site](https://istio.io) (click the download link). Also install Helm by downloading the latest release from the [Helm Github repo](https://github.com/helm/helm/releases/latest). Unzip both tools in a folder somewhere on your file-system and make sure both folders are added to the path environment-variable so the tools are available everywhere.
-
-Now execute the following steps to install Istio on your Kubernetes cluster: 
+#### Install Istio on you Kubernetes cluster
+Before we can use the Istio service-mesh, we need to add several Istio components to our Kubernetes cluster.  
 
 1. Open a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo.
-2. Create the Istio namespace: `kubectl create namespace istio-system`.
-3. Create a secret for Kiali (more on that later): `kubectl apply -f .\kiali-secret.yaml`.
-4. Create a yaml file for installing the Istio CRDs using Helm: `helm template D:\Tools\Istio\install\kubernetes\helm\istio-init --name istio-init --namespace istio-system > istio-crds.yaml`.
-5. Install the istio CRDs: `kubectl apply -f istio-crds.yaml`.
-6. Wait for the CRDs to install before continuing with the next step. With the command `kubectl get crds | Select-String ".istio.io" | measure-object -line` (or `kubectl get crds | grep 'istio.io\|certmanager.k8s.io' | wc -l` on Linux) you can check which CRDs are installed. If everything is installed, this should yield 23 lines. 
-7. Create a yaml file for installing the Istio control-plane using Helm: `helm template D:\Tools\Istio\install\kubernetes\helm\istio --name istio --namespace istio-system --set grafana.enabled=true --set kiali.enabled=true --set tracing.enabled=true > istio.yaml`.
-8. Install the Istio control-plane: `kubectl apply -f .\istio.yaml`.
-9. Check whether or not all Isio control-plane pods are running or completed: `kubectl get pods -n istio-system`. Off course you can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
+2. Create the Istio namespace:  
+   `kubectl create namespace istio-system`.
+3. Install the Istio control-plane:  
+   `istioctl install --set profile=demo`.
+4. Check whether or not all Isio control-plane pods are running or completed:  
+   `kubectl get pods -n istio-system`.  
+   You can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
 
 ### Starting the application
 Execute the following steps to start the application:
 
 1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
-2. Issue the following command: `start-all.ps1 -istio` or `start-all.sh -istio`. This will start the solution with Istio. 
+2. Issue the following command:  
+   `start-all.ps1 -istio` or `start-all.sh -istio`.
 
 The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying `-istio` on the command-line, the following Istio specific config-files are used:
 
@@ -107,9 +95,9 @@ Kiali is another dashboard that will give you deep insight into the traffic and 
 
 ![](img/istio-kiali-graph.png)  
 
-As you can see, the graph also indicates error in the topology. In the example image, the *WorkshopManagementAPI* service is not available and returns an HTTP status-code 500 (error).
+As you can see, the graph also indicates error in the topology. In the example image, the *VehicleManagementAPI* service is not available and returns HTTP status-codes 500 (error).
 
-In order to access Kiali, open the following url in a browser: [http://localhost:20001/kiali/console](http://localhost:20001/kiali/console). When you are prompted to login, use user-name: `kiali-admin` and password: `kiali-admin-password` (this is configured using the `kiali-secret.yaml` file that you applied during the installation of Istio).
+In order to access Kiali, open the following url in a browser: [http://localhost:20001/kiali/console](http://localhost:20001/kiali/console). When you are prompted to login, use user-name: `admin` and password: `admin`.
 
 See the [Istio Kiali documentation](https://istio.io/docs/tasks/telemetry/kiali/#generating-a-service-graph) on how to navigate the various dashboards.
 
