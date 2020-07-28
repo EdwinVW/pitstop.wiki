@@ -22,7 +22,8 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the following Ku
 | workshopmanagementeventhandler.yaml | Creates the WorkshopManagementEventHandler deployment |
 | auditlogservice.yaml | Creates the AuditLogService deployment |
 | customermanagementapi-v1.yaml | Creates the CustomerManagement v1 deployment |
-| customermanagementapi-svc.yaml | Creates the CustomerManagement v1 service |
+| customermanagementapi-v2.yaml | Creates the CustomerManagement v2 deployment |
+| customermanagementapi-svc.yaml | Creates the CustomerManagement service |
 | vehiclemanagementapi.yaml | Creates the VehicleManagement deployment and service |
 | workshopmanagementapi.yaml | Creates the WorkshopManagement deployment and service |
 | webapp.yaml | Creates the WebApp deployment and service |

@@ -17,7 +17,7 @@ There are several service mesh implementations available, but for Pitsop I've ev
 Istio is an open-source service mesh implementation that runs on Kubernetes (among others). See [https://istio.io](https://istio.io) for more information.
 
 #### Download the Istio CLI
-1. Download Istio **version 1.6.1** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.6.1).
+1. Download Istio **version 1.6.5** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.6.5).
 2. Extract the archive into a folder.
 3. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
 
@@ -51,6 +51,13 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kuberne
 | workshopmanagementapi-istio.yaml | Creates the WorkshopManagement deployment and service |
 | webapp-istio.yaml | Creates the WebApp deployment and service |
 
+These files are similar to the non-istio versions, but they contain an annotation that will make sure Istio will inject a sidecar container upon deployment:
+
+```yaml
+annotations:
+   sidecar.istio.io/inject: "true"
+```
+
 On the Kubernetes cluster, the following setup will be running:
 
 ![](img/k8s-cluster.png)
@@ -79,7 +86,7 @@ Istio offers several ways of looking at traffic using different monitoring capab
 In order to use the Istio monitoring tools, you need to forward some ports. I have created a script to do this for the Kubernetes Dashboard and the the Istio dashboards:
 
 1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
-2. Issue the following command: `start-dashboards.ps1 -istio` or `start-dashboards.sh -istio`. This will make sure you can access all the dashboards (including the Kubernetes dashboard).
+2. Issue the following command: `start-dashboards.ps1` or `start-dashboards.sh`. This will make sure you can access all the dashboards (including the Kubernetes dashboard).
 
 > You can examine the *start-dashboards* script to see how to expose ports for using the dashboards.  
 
@@ -118,7 +125,7 @@ In order to test the traffic-routing capabilities of Istio, we will start a load
 
 If you haven't added any data into the Pitstop web-app, first you need to do that:
 
-1. Open a browser and open the Pitsop web-app (http://localhost:7000).
+1. Open a browser and open the Pitstop web-app (http://localhost:7000).
 2. Add a random customer.
 3. Add a random vehicle.
 4. Add a maintenance-job for the added vehicle. 
@@ -133,9 +140,14 @@ The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `
 ##### Open Kiali
 In order to see what's going on in our cluster, we will use Kiali. Execute the following steps to open the Kiali graph:
 
-1. Open a browser and navigate to [http://localhost:20001/kiali/console](http://localhost:20001/kiali/console). When you are prompted to login, use user-name: `kiali-admin` and password: `kiali-admin-password`.
-2. Select *Traffic Animation* from the *Display* drop-down. You will see the traffic from the load-test flowing though the components.
-3. Select *Requests percentage* in the *edge-labels* drop-down. You will actually see the percentages of traffic flowing through the application.
+1. Open a browser and navigate to [http://localhost:20001/kiali/console](http://localhost:20001/kiali/console). When you are prompted to login, use user-name: `admin` and password: `admin`.
+2. Select the *Pitstop* namespace.
+2. Select *Versioned App Graph* display mode.
+3. Select *Traffic Animation* from the *Display* drop-down. You will see the traffic from the load-test flowing though the components.
+4. Select *Requests percentage* in the *edge-labels* drop-down. You will actually see the percentages of traffic flowing through the application.
+5. Hide the logserver by typing `name = logserver.pitstop.svc.cluster.local` in the *Hide...* textbox.
+
+![Kiali config](img/istio-kiali-config.png)
 
 Leave the Kiali graph open, we will revisit this screen regularly in the next steps.
 
@@ -176,7 +188,7 @@ Execute the following steps to enable mirroring of traffic to CustomerManagement
     app: customermanagementapi
 ```
 4. Save the file and apply it to the Kubernetes cluster using kubetcl: `kubectl apply -f customermanagementapi-svc.yaml`.
-5. Check the Kiali graph and notice traffic flowing from the CustomerManagementAPI v2 deployment to the back-end database. Also notice that there's not traffic between the CustomerManagementAPI service and the v2 deployment.
+5. Check the Kiali graph and notice traffic flowing from the CustomerManagementAPI v2 deployment to the back-end database. Also notice that there's no traffic between the CustomerManagementAPI service and the v2 deployment.
 
 You've now dark-released CustomerManagementAPI v2! If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will not see a medal indicating the customer's loyalty-status (you can refresh a couple of times). This is because no responses flow back from the CustomerManagementAPI v2 to the end-user. 
 
