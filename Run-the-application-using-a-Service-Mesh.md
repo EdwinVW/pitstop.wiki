@@ -38,7 +38,7 @@ Execute the following steps to start the application:
 
 1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
 2. Issue the following command:  
-   `start-all.ps1 -istio` or `start-all.sh -istio`.
+   `start-all.ps1 -istio` or `start-all.sh --istio`.
 
 The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying `-istio` on the command-line, the following Istio specific config-files are used:
 
