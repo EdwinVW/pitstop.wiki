@@ -1,9 +1,9 @@
-This will describe how to run the Pitstop solution using a Service Mesh. 
+This will describe how to run the Pitstop solution using a Service Mesh.
 
->This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application using Kubernetes](Run%20the%20application%20using%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh. 
+>This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application using Kubernetes](Run%20the%20application%20using%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh.
 
 ### Service mesh introduction
-A service mesh is an infra-structure layer that will handle all communication between services in a distributed (or microservices) based system. This enables you to handle all kinds of cross-cutting concerns like: monitoring, security, traffic-routing, resiliency, etcetera. And the cool thing is that it does this on an infrastructure (network) level and it's transparent for you as a developer: you don't have to change anything in your application. 
+A service mesh is an infra-structure layer that will handle all communication between services in a distributed (or microservices) based system. This enables you to handle all kinds of cross-cutting concerns like: monitoring, security, traffic-routing, resiliency, etcetera. And the cool thing is that it does this on an infrastructure (network) level and it's transparent for you as a developer: you don't have to change anything in your application.
 
 When you add a service mesh to a Kubernetes cluster, it does its magic by injecting a so called *side-car* container into each pod you specify. This side-car container will handle all incoming and outgoing communication with the container that runs your code (lets call this the *app container*). We call this 'mesh' of interconnected pods the *data plane*. This is also referred to as *east-west* traffic.
 
@@ -17,27 +17,36 @@ There are several service mesh implementations available, but for Pitsop I've ev
 Istio is an open-source service mesh implementation that runs on Kubernetes (among others). See [https://istio.io](https://istio.io) for more information.
 
 #### Download the Istio CLI
-1. Download Istio **version 1.6.5** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.6.5).
+1. Download Istio **version 1.7.3** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.7.3).
 2. Extract the archive into a folder.
 3. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
 
 #### Install Istio on you Kubernetes cluster
-Before we can use the Istio service-mesh, we need to add several Istio components to our Kubernetes cluster.  
+Before we can use the Istio service-mesh, we need to add several Istio components to our Kubernetes cluster.
 
 1. Open a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo.
-2. Create the Istio namespace:  
+2. Create the Istio namespace:
    `kubectl create namespace istio-system`.
-3. Install the Istio control-plane:  
+3. Install the Istio control-plane:
    `istioctl install --set profile=demo`.
-4. Check whether or not all Isio control-plane pods are running or completed:  
-   `kubectl get pods -n istio-system`.  
+4. Check whether or not all Isio control-plane pods are running or completed:
+   `kubectl get pods -n istio-system`.
    You can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
+
+By default, observability tools (dashboards) are not installed with Istio. For making sure we can see what's going on with our application, we install the necessary observability tools:
+
+1. Install Prometheus:
+   `kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.7/samples/addons/prometheus.yaml`
+2. Install Grafana:
+   `kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.7/samples/addons/grafana.yaml`
+3. Install Kiali:
+   `kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.7/samples/addons/kiali.yaml`
 
 ### Starting the application
 Execute the following steps to start the application:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
-2. Issue the following command:  
+1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+2. Issue the following command:
    `start-all.ps1 -istio` or `start-all.sh --istio`.
 
 The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying `-istio` on the command-line, the following Istio specific config-files are used:
@@ -66,7 +75,7 @@ On the Kubernetes cluster, the following setup will be running:
 ### Checking the status of the application
 You can check whether or not the application was started successfully using the Kubernetes CLI. Execute the following command: `kubectl get pods -n pitstop`. This will show you an overview of all the pods that are started in the Pitstop namespace. You should see something like this:
 
-![](img/k8s-running.png) 
+![](img/k8s-running.png)
 
 It could take some time for pods to get up & running so you could see some other statuses in the list.
 
@@ -75,7 +84,7 @@ Follow the steps below to test the application functionality:
 
 - Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
 - See [Logging](Logging "Logging") to learn how to get to the application logging.
-- In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from. 
+- In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from.
 
 ### Using the service-mesh capabilities
 Now we are running the app with Istio as service mesh, we get a lot of additional capabilities. Some of them will be described below.
@@ -85,22 +94,22 @@ Istio offers several ways of looking at traffic using different monitoring capab
 
 In order to use the Istio monitoring tools, you need to forward some ports. I have created a script to do this for the Kubernetes Dashboard and the the Istio dashboards:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
+1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Issue the following command: `start-dashboards.ps1` or `start-dashboards.sh`. This will make sure you can access all the dashboards (including the Kubernetes dashboard).
 
-> You can examine the *start-dashboards* script to see how to expose ports for using the dashboards.  
+> You can examine the *start-dashboards* script to see how to expose ports for using the dashboards.
 
 ##### Grafana
-Grafana will give you deep insight into the traffic and workloads running on the service mesh. 
+Grafana will give you deep insight into the traffic and workloads running on the service mesh.
 
-In order to access Grafana, open the following url in a browser: [http://localhost:3000/dashboard/db/istio-mesh-dashboard](http://localhost:3000/dashboard/db/istio-mesh-dashboard). 
+In order to access Grafana, open the following url in a browser: [http://localhost:3000/dashboard/db/istio-mesh-dashboard](http://localhost:3000/dashboard/db/istio-mesh-dashboard).
 
 See the [Istio Grafana documentation](https://istio.io/docs/tasks/telemetry/metrics/using-istio-dashboard/#viewing-the-istio-dashboard) on how to navigate the various dashboards.
 
 ##### Kiali
 Kiali is another dashboard that will give you deep insight into the traffic and workloads running on the service mesh. A specific feature in Kiali that is pretty helpfull in understanding your application topology is the Graph view. This will create a visual graph of your application topology based on the metrics reported by the sidecars:
 
-![](img/istio-kiali-graph.png)  
+![](img/istio-kiali-graph.png)
 
 As you can see, the graph also indicates error in the topology. In the example image, the *VehicleManagementAPI* service is not available and returns HTTP status-codes 500 (error).
 
@@ -128,14 +137,14 @@ If you haven't added any data into the Pitstop web-app, first you need to do tha
 1. Open a browser and open the Pitstop web-app (http://localhost:7000).
 2. Add a random customer.
 3. Add a random vehicle.
-4. Add a maintenance-job for the added vehicle. 
+4. Add a maintenance-job for the added vehicle.
 
 Execute the following steps to start the load-test.
 
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Start the load-test by execuitng the command: `start-loadtest lt`.
 
-The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `k8s` folder in parallel with random intervals. 
+The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `k8s` folder in parallel with random intervals.
 
 ##### Open Kiali
 In order to see what's going on in our cluster, we will use Kiali. Execute the following steps to open the Kiali graph:
@@ -151,7 +160,7 @@ In order to see what's going on in our cluster, we will use Kiali. Execute the f
 
 Leave the Kiali graph open, we will revisit this screen regularly in the next steps.
 
-##### Deploying CustomerManagementAPI v2 
+##### Deploying CustomerManagementAPI v2
 In order to deploy v2 of the CustomerManagementAPI, execute the following steps:
 
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
@@ -165,23 +174,23 @@ Why is no traffic flowing to v2 you might ask yourself. Well, this is because th
     system: pitstop
     app: customermanagementapi
     version: v1
-``` 
+```
 
-This means it will only forward traffic to v1. We will change this later.  
+This means it will only forward traffic to v1. We will change this later.
 
 ##### Dark releasing CustomerManagementAPI v2
-By executing the previous step, you've basically dark-released CustomerManagementAPI v2. It is running in the cluster but takes no traffic and does nothing yet. Wouldn't it be valuable if we could send some traffic to v2 and monitor its behavior using the monitoring capabilities of Istio - without impacting any end-users!? Well, this is possible. 
+By executing the previous step, you've basically dark-released CustomerManagementAPI v2. It is running in the cluster but takes no traffic and does nothing yet. Wouldn't it be valuable if we could send some traffic to v2 and monitor its behavior using the monitoring capabilities of Istio - without impacting any end-users!? Well, this is possible.
 
-Istio offers so called 'virtual services'. A virtual service can be applied to a Kubernetes service and conceptually overlay it. It can than augment the behavior of the service and shape the traffic going through it. One thing a virtual service can do is mirror traffic coming into a service onto a deployment. The nice thing about this, is that the deployment will receive actual user-traffic, but no responses are sent back to the end-user. They won't even notice an additional version is deployed. 
+Istio offers so called 'virtual services'. A virtual service can be applied to a Kubernetes service and conceptually overlay it. It can than augment the behavior of the service and shape the traffic going through it. One thing a virtual service can do is mirror traffic coming into a service onto a deployment. The nice thing about this, is that the deployment will receive actual user-traffic, but no responses are sent back to the end-user. They won't even notice an additional version is deployed.
 
-> Always be cautious of any side-effects caused by a component that you dark release! If that component alters data in a back-end system or database, this could obviously impact the end-user. One solution could be to point the dark released component to a different test back-end system or database during the tests. In our case, we will only test queries so this is not an issue.   
+> Always be cautious of any side-effects caused by a component that you dark release! If that component alters data in a back-end system or database, this could obviously impact the end-user. One solution could be to point the dark released component to a different test back-end system or database during the tests. In our case, we will only test queries so this is not an issue.
 
 Execute the following steps to enable mirroring of traffic to CustomerManagementAPI V2:
 
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
-2. Deploy the virtual service that mirrors traffic using kubectl: `kubectl apply -f customermanagementapi-mirror.yaml`. Check out the yaml file to see how this is defined. 
-3. Watch the graph in Kiali. You will not see any traffic to or from CustomerManagementAPI v2. This is because the underlying Kubernetes service is still only routing traffic to v1. We will change that now.  
-3. Remove the `version: v1` from the `customermanagementapi-svc.yaml` file so it looks like this: 
+2. Deploy the virtual service that mirrors traffic using kubectl: `kubectl apply -f customermanagementapi-mirror.yaml`. Check out the yaml file to see how this is defined.
+3. Watch the graph in Kiali. You will not see any traffic to or from CustomerManagementAPI v2. This is because the underlying Kubernetes service is still only routing traffic to v1. We will change that now.
+3. Remove the `version: v1` from the `customermanagementapi-svc.yaml` file so it looks like this:
 ```
   selector:
     system: pitstop
@@ -190,17 +199,17 @@ Execute the following steps to enable mirroring of traffic to CustomerManagement
 4. Save the file and apply it to the Kubernetes cluster using kubetcl: `kubectl apply -f customermanagementapi-svc.yaml`.
 5. Check the Kiali graph and notice traffic flowing from the CustomerManagementAPI v2 deployment to the back-end database. Also notice that there's no traffic between the CustomerManagementAPI service and the v2 deployment.
 
-You've now dark-released CustomerManagementAPI v2! If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will not see a medal indicating the customer's loyalty-status (you can refresh a couple of times). This is because no responses flow back from the CustomerManagementAPI v2 to the end-user. 
+You've now dark-released CustomerManagementAPI v2! If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will not see a medal indicating the customer's loyalty-status (you can refresh a couple of times). This is because no responses flow back from the CustomerManagementAPI v2 to the end-user.
 
 ##### Canary releasing CustomerManagementAPI v2
 Now that we know the CustomerManagementAPI v2 can handle traffic without any errors showing up, we want to canary release it. This means we will actually make sure traffic from the end-users is sent to v2 and responses are sent back. But because we're not 100% sure the service doesn't have any bugs, we want to release it to a small selection of the end-users. This ensures that when it does have some bug that has impact on end-users, only a small percentage of the users are impacted.
 
-To test this with Pitstop, we want to send 10% of traffic to CustomerManagementAPI v2 and 90% to CustomerManagementAPI v1. Execute the following steps to canary-release the CustomerManagementAPI v2: 
+To test this with Pitstop, we want to send 10% of traffic to CustomerManagementAPI v2 and 90% to CustomerManagementAPI v1. Execute the following steps to canary-release the CustomerManagementAPI v2:
 
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Deploy the virtual service using kubectl: `kubectl apply -f customermanagementapi-canary.yaml`. Check out the yaml file to see how this is defined. Notice that the name of the virtual service is equal to that used in the mirroring scenario. By doing this, we simply replace the mirroring behavior with the load-balancing behavior.
 3. Watch the graph in Kiali. You will see traffic flowing to both CustomerManagementAPI v1 and v2.
-4. If you wait for some time, the traffic division will actually reach 90% to v1 and 10% to v2. 
+4. If you wait for some time, the traffic division will actually reach 90% to v1 and 10% to v2.
 
 You've now canary-released CustomerManagementAPI v2! If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will occasionally see a medal indicating the customer's loyalty-status (you have to refresh a couple of times).
 
