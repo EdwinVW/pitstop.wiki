@@ -4,8 +4,19 @@ This will describe how to run the Pitstop solution using Kubernetes.
 
 Execute the following steps to start the application:
 - Make sure your have satisfied the [Prerequisites](Prerequisites) (also for Kubernetes) and you have built all the Docker images as described in [Building the Docker images](Building%20the%20Docker%20images). You can also pull the images from the Pitstop repo available in Docker Hub.
-- Open up a Powershell window and go to the `Pitstop/src/k8s` folder. 
-- Issue the following command: `start-all.ps1` or `start-all.sh`. This will start the solution. 
+- Open up a Powershell window and go to the `Pitstop/src/k8s` folder.
+- Issue the following command:
+  ```
+  start-all.ps1 -nomesh
+  ```
+  on Windows or
+
+  ```
+  start-all.sh --nomesh
+  ```
+  on Linux. This will start the solution.
+
+> Pitstop can also be run with a service-mesh. The `nomesh` switch indicates you want to run Pitstop on Kubernetes without any service-mesh. If you want to know, see [Run the application using a service-mesh](Run-the-application-using-a-Service-Mesh.md).
 
 The start-all script uses the Kubernetes CLI (kubectl) to apply the following Kubernetes config files:
 
@@ -36,39 +47,55 @@ On the Kubernetes cluster, the following setup will be running:
 ### Checking the status of the application
 You can check whether or not the application was started successfully using the Kubernetes CLI. Execute the following command: `kubectl get pods -n pitstop`. This will show you an overview of all the pods that are started in the Pitstop namespace. You should see something like this:
 
-![](img/k8s-running.png) 
+![](img/k8s-running.png)
 
 It could take some time for pods to get up & running so you could see some other statuses in the list.
 
 Next steps:
 - Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
 - See [Logging](Logging "Logging") to learn how to get to the application logging.
-- In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from. 
+- In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from.
 
 ## Kubernetes Dashboard
-You can get a deep insight into what's running on the Kubernetes cluster by using the Kubernetes dashboard. In order to view this dashboard, you first need to install it on the cluster. This is a one-time activity. 
+You can get a deep insight into what's running on the Kubernetes cluster by using the Kubernetes dashboard. In order to view this dashboard, you first need to install it on the cluster. This is a one-time activity.
 
 ### Install the dashboard
 Execute the following steps to install the dasboard:
 
-- Install the dashboard components on the Kubernetes cluster: `kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml`
-- Create an admin user for accessing the dashboard: `kubectl apply -f .\dashboard-adminuser.yaml`
-- Retrieve the list of secrets installed in the cluster: `kubectl -n kube-system get secret`
-- Find the secret with the name that starts with `admin-user-token-` and copy the entire name.  
-- Get information about this secret: `kubectl -n kube-system describe secret admin-user-token-?????`:  
+- Install the dashboard components on the Kubernetes cluster:
+   ```
+   kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml
+   ```
+- Create an admin user for accessing the dashboard:
+   ```
+   kubectl apply -f .\dashboard-adminuser.yaml
+   ```
+- Retrieve the list of secrets installed in the cluster:
+   ```
+   kubectl -n kube-system get secret
+   ```
+- Find the secret with the name that starts with `admin-user-token-` and copy the entire name.
+- Get information about this secret:
+   ```
+   kubectl -n kube-system describe secret admin-user-token-?????
+   ```
+   The output should look something like this:
 
   ![](img/k8s-dashboard-token.png)
 
 - Copy the token in the output to the clipboard and save it somewhere. You need this every time you access the dashboard to authenticate.
 
 ### Access the dashboard
-- Make sure the dashboard is accessible on localhost: `kubectl proxy`
+- Make sure the dashboard is accessible on localhost:
+   ```
+   kubectl proxy
+   ```
 - Open the dashboard in a browser: [`http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/`](http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/).
 - When not authenticated, the dashboard will ask you to authenticate yourself. You can do this by using the token (see installation steps above):
-  
+
   ![](img/k8s-dashboard-auth.png)
 
-- If you want to inspect the Pitstop components running on the cluster, make sure you select the *Pitstop* namespace in the dashboard: 
+- If you want to inspect the Pitstop components running on the cluster, make sure you select the *Pitstop* namespace in the dashboard:
 
   ![](img/k8s-dashboard-namespace.png)
 
