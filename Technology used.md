@@ -1,7 +1,7 @@
 This describes the technology and libraries used to build this application. I'm not going to describe in detail how the different components work. For that I refer you to the documentation of each component on the Internet.
 
-**.NET Core & ASP.NET Core**  
-The application is built completely using .NET Core and ASP.NET Core. See [https://dot.net](https://dot.net ".NET web-site") for more info.
+**.NET 5 & ASP.NET 5**  
+The application is built completely using .NET 5 and ASP.NET 5. See [https://dot.net](https://dot.net ".NET web-site") for more info.
 
 **Entity Framework Core**  
 For the *CustomerManagementAPI* and the *VehicleManagementAPI* database-access is implemented using Entity Framework Core code-first. See [https://docs.microsoft.com/en-us/ef/core/index](https://docs.microsoft.com/en-us/ef/core/index "EF Core docs") for more info.
