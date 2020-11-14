@@ -90,7 +90,7 @@ Execute the following steps to install the dasboard:
    ```
    kubectl proxy
    ```
-- Open the dashboard in a browser: [`http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/`](http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/).
+- Open the dashboard in a browser: [`http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/`](http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/).
 - When not authenticated, the dashboard will ask you to authenticate yourself. You can do this by using the token (see installation steps above):
 
   ![](img/k8s-dashboard-auth.png)
