@@ -17,7 +17,7 @@ There are several service mesh implementations available, but for Pitsop I've ev
 Istio is an open-source service mesh implementation that runs on Kubernetes (among others). See [https://istio.io](https://istio.io) for more information.
 
 #### Download the Istio CLI
-1. Download Istio **version 1.7.3** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.7.3).
+1. Download Istio **version 1.8.2** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.8.2).
 2. Extract the archive into a folder.
 3. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
 
