@@ -64,7 +64,7 @@ Execute the following steps to install the dasboard:
 
 - Install the dashboard components on the Kubernetes cluster:
    ```
-   kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml
+   kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.2.0/aio/deploy/recommended.yaml
    ```
 - Create an admin user for accessing the dashboard:
    ```
