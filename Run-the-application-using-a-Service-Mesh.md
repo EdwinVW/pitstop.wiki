@@ -50,18 +50,24 @@ By default, observability tools (dashboards) are not installed with Istio. For m
 1. Install Prometheus:
 
    ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.7/samples/addons/prometheus.yaml
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/prometheus.yaml
    ```
 
 2. Install Grafana:
    ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.7/samples/addons/grafana.yaml
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/grafana.yaml
    ```
 
 3. Install Kiali:
    ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.7/samples/addons/kiali.yaml
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/kiali.yaml
    ```
+   > Sometimes, this command can yield some errors. Just try again until it shows no errors anymore.
+
+4. Install Jaeger:
+   ```
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/jaeger.yaml
+   ```   
 
 ### Starting the application
 Execute the following steps to start the application:
