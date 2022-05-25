@@ -25,9 +25,9 @@ As part of the `RebuildAllDockerImages` script, two Docker volumes are created. 
 **Base images**  
 All the Pitstop docker images are built based on .NET base images:
 
-- .NET SDK image for building the .NET application
-- .NET runtime image for running Console / Worker apps
-- ASP.NET image for running Web Apps / Web APIs
+- `.NET SDK` image for building the .NET application
+- `.NET runtime` image for running Console / Worker apps
+- `ASP.NET image` for running Web Apps / Web APIs
 
 In order to be able to define the version of the base-images to use in one place and to add custom files that reside outside of the Docker context for each service, a Pitstop specific base-image is created for these .NET base-images. The Docker files for these base-images are situated in the `src` folder: 
 
