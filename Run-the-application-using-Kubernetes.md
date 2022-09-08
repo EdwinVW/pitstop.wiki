@@ -16,7 +16,7 @@ Execute the following steps to start the application:
   ```
   on Linux. This will start the solution.
 
-> Pitstop can also be run with a service-mesh. The `nomesh` switch indicates you want to run Pitstop on Kubernetes without any service-mesh. If you want to know, see [Run the application using a service-mesh](Run-the-application-using-a-Service-Mesh.md).
+> Pitstop can also be run with a service-mesh. The `nomesh` switch indicates you want to run Pitstop on Kubernetes without any service-mesh. See [Run the application using a service-mesh](Run-the-application-using-a-Service-Mesh.md) to learn how to run Pitstop with a service-mesh.
 
 The start-all script uses the Kubernetes CLI (kubectl) to apply the following Kubernetes config files:
 
