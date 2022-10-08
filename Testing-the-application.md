@@ -6,7 +6,7 @@ To test the application you need to open the following web-pages:
 
 - The RabbitMQ management dashboard: [http://localhost:15672](http://localhost:15672).   
 - The MailDev inbox: [http://localhost:4000](http://localhost:4000).
-- The PitStop web-application: [http://localhost:7000](http://localhost:7000).
+- The PitStop web-application: [http://localhost:7005](http://localhost:7005).
 - The Seq logging console: [http://localhost:5341](http://localhost:5341).
 
 When running on Kubernetes, the infrastructure services run on different ports, you have to use the following URLs:

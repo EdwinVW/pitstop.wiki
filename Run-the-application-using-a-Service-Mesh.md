@@ -2,7 +2,7 @@ This will describe how to run the Pitstop solution using a Service Mesh.
 
 >This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application using Kubernetes](Run%20the%20application%20using%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh.
 
-### Service mesh introduction
+## Service mesh introduction
 A service mesh is an infra-structure layer that will handle all communication between services in a distributed (or microservices) based system. This enables you to handle all kinds of cross-cutting concerns like: monitoring, security, traffic-routing, resiliency, etcetera. And the cool thing is that it does this on an infrastructure (network) level and it's transparent for you as a developer: you don't have to change anything in your application.
 
 When you add a service mesh to a Kubernetes cluster, it does its magic by injecting a so called *side-car* container into each pod you specify. This side-car container will handle all incoming and outgoing communication with the container that runs your code (lets call this the *app container*). We call this 'mesh' of interconnected pods the *data plane*. This is also referred to as *east-west* traffic.
@@ -11,76 +11,81 @@ A service mesh also contains a *control plane*. This is formed by the set of com
 
 ![](img/service-mesh-sidecars.png)
 
-There are several service mesh implementations available, but for Pitsop I've evaluated *Istio*. I will describe how to install both Istio on your Kubernetes cluster and run Pitstop with this service mesh implementation.
+There are several service mesh implementations available, but for Pitsop I've evaluated **Istio* and **Linkerd*. I will describe how to install both Istio on your Kubernetes cluster and run Pitstop with this service mesh implementation.
 
-### Istio
+## Istio
 Istio is an open-source service mesh implementation that runs on Kubernetes (among others). See [https://istio.io](https://istio.io) for more information.
 
+### Installation
+
 #### Download the Istio CLI
-1. Download Istio **version 1.8.2** from the [istio Github releases page](https://github.com/istio/istio/releases/tag/1.8.2).
+
+1. Download the latest Istio CLI from the [Istio releases page on GitHub](https://github.com/istio/istio/releases).
 2. Extract the archive into a folder.
 3. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
 
-#### Install Istio on you Kubernetes cluster
+#### Install Istio onto your Kubernetes cluster
 Before we can use the Istio service-mesh, we need to add several Istio components to our Kubernetes cluster.
 
 1. Open a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo.
 2. Create the Istio namespace:
 
-   ```
+   ```PowerShell
    kubectl create namespace istio-system
    ```
 
 3. Install the Istio control-plane:
 
-   ```
+   ```PowerShell
    istioctl install --set profile=demo
    ```
 
 4. Check whether or not all Isio control-plane pods are running or completed:
 
-   ```
+   ```PowerShell
    kubectl get pods -n istio-system
    ```
 
    You can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
 
-By default, observability tools (dashboards) are not installed with Istio. For making sure we can see what's going on with our application, we install the necessary observability tools:
+#### Install observability tools
+
+By default, observability tools (dashboards) are not installed with Istio. For making sure we can see what's going on with our application, we install the necessary observability tools. Make sure you replace `<release>` with the same release number (only `major.minor`) as the CLI you installed earlier. 
 
 1. Install Prometheus:
 
-   ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/prometheus.yaml
+   ```PowerShell
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/prometheus.yaml
    ```
 
 2. Install Grafana:
-   ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/grafana.yaml
+   ```PowerShell
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/grafana.yaml
    ```
 
 3. Install Kiali:
-   ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/kiali.yaml
+   ```PowerShell
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/kiali.yaml
    ```
    > Sometimes, this command can yield some errors. Just try again until it shows no errors anymore.
 
 4. Install Jaeger:
+   ```PowerShell
+   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/jaeger.yaml
    ```
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.8/samples/addons/jaeger.yaml
-   ```   
 
-### Starting the application
+### Start the application
 Execute the following steps to start the application:
 
 1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Issue the following command:
 
-   ```
+   ```PowerShell
    start-all.ps1 -istio
    ```
    on Windows or
 
-   ```
+   ```PowerShell
    start-all.sh --istio
    ```
    on Linux.
@@ -96,7 +101,7 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kuberne
 | workshopmanagementapi-istio.yaml | Creates the WorkshopManagement deployment and service |
 | webapp-istio.yaml | Creates the WebApp deployment and service |
 
-These files are similar to the non-istio versions, but they contain an annotation that will make sure Istio will inject a sidecar container upon deployment:
+These files are similar to the non-mesh versions, but they contain an annotation that will make sure Istio will inject a sidecar container upon deployment:
 
 ```yaml
 annotations:
@@ -105,24 +110,24 @@ annotations:
 
 On the Kubernetes cluster, the following setup will be running:
 
-![](img/k8s-cluster.png)
+![](img/k8s-cluster-istio.png)
 ![](img/k8s-legend.png)
 
-### Checking the status of the application
+### Check the status of the application
 You can check whether or not the application was started successfully using the Kubernetes CLI. Execute the following command: `kubectl get pods -n pitstop`. This will show you an overview of all the pods that are started in the Pitstop namespace. You should see something like this:
 
 ![](img/k8s-running.png)
 
 It could take some time for pods to get up & running so you could see some other statuses in the list.
 
-### Testing the application
+### Test the application
 Follow the steps below to test the application functionality:
 
 - Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
 - See [Logging](Logging "Logging") to learn how to get to the application logging.
 - In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from.
 
-### Using the service-mesh capabilities
+### Use the service-mesh capabilities
 Now we are running the app with Istio as service mesh, we get a lot of additional capabilities. Some of them will be described below.
 
 #### Observability
@@ -133,12 +138,12 @@ In order to use the Istio monitoring tools, you need to forward some ports. I ha
 1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Issue the following command:
 
-   ```
+   ```PowerShell
    start-dashboards.ps1
    ```
    on Windows or
 
-   ```
+   ```PowerShell
    start-dashboards.sh
    ```
    on Linux.
@@ -165,7 +170,7 @@ In order to access Kiali, open the following url in a browser: [http://localhost
 
 See the [Istio Kiali documentation](https://istio.io/docs/tasks/telemetry/kiali/#generating-a-service-graph) on how to navigate the various dashboards.
 
-#### Using Istio for intelligent traffic routing
+#### Intelligent traffic routing
 You can use Istio for routing traffic through you app components. This enables all kinds of interesting scenarios often wanted in DevOps situations, some of which are:
 
 - Dark releasing
@@ -182,7 +187,7 @@ In order to test the traffic-routing capabilities of Istio, we will start a load
 
 If you haven't added any data into the Pitstop web-app, first you need to do that:
 
-1. Open a browser and open the Pitstop web-app (http://localhost:7000).
+1. Open a browser and open the Pitstop web-app (http://localhost:7005).
 2. Add a random customer.
 3. Add a random vehicle.
 4. Add a maintenance-job for the added vehicle.
@@ -192,7 +197,7 @@ Execute the following steps to start the load-test.
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Start the load-test by executing the command:
 
-   ```
+   ```PowerShell
    start-loadtest lt
    ```
 
@@ -218,7 +223,7 @@ In order to deploy v2 of the CustomerManagementAPI, execute the following steps:
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Deploy the V2 deployment using kubectl:
 
-   ```
+   ```PowerShell
    kubectl apply -f customermanagementapi-v2-istio.yaml
    ```
 
@@ -226,7 +231,7 @@ In order to deploy v2 of the CustomerManagementAPI, execute the following steps:
 
 Why is no traffic flowing to v2 you might ask yourself. Well, this is because this CustomerManagementAPI service explicitly uses 'version: v1' in its label selector:
 
-   ```
+   ```yaml
    selector:
       system: pitstop
       app: customermanagementapi
@@ -247,21 +252,21 @@ Execute the following steps to enable mirroring of traffic to CustomerManagement
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Deploy the virtual service that mirrors traffic using kubectl:
 
-   ```
+   ```PowerShell
    kubectl apply -f customermanagementapi-mirror.yaml
    ```
    Check out the yaml file to see how this is defined.
 
 3. Watch the graph in Kiali. You will not see any traffic to or from CustomerManagementAPI v2. This is because the underlying Kubernetes service is still only routing traffic to v1. We will change that now.
 3. Remove the `version: v1` from the `customermanagementapi-svc.yaml` file so it looks like this:
-   ```
+   ```yaml
    selector:
       system: pitstop
       app: customermanagementapi
    ```
 4. Save the file and apply it to the Kubernetes cluster using kubetcl:
 
-   ```
+   ```PowerShell
    kubectl apply -f customermanagementapi-svc.yaml
    ```
 
@@ -277,7 +282,7 @@ To test this with Pitstop, we want to send 10% of traffic to CustomerManagementA
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Deploy the virtual service using kubectl:
 
-   ```
+   ```PowerShell
    kubectl apply -f customermanagementapi-canary.yaml
    ```
 
@@ -293,7 +298,7 @@ If you're convinced that the v2 does not introduce any issues, you can fully rel
 1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
 2. Remove the Istio virtual service using kubectl:
 
-   ```
+   ```PowerShell
    kubectl delete virtualservice customermanagementapi -n pitstop
    ```
 
@@ -301,12 +306,137 @@ By deleting the Istio virtual service, the underlying Kubernetes service will re
 
 If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will see a medal indicating the customer's loyalty-status in about 50% of the time (you have to refresh a couple of times).
 
-## Stopping the application
+### Stop the application
 To stop all the Pitstop components, execute the script `stop-all.ps1` or `stop-all.sh`. This script will use kubectl to delete all the Pitstop components from the cluster. Give all the pods some time to terminate. You can check whether or not everything has been deleted by getting all components in the Pitstop namespace:
 
-```
+```PowerShell
 kubectl get pods -n pitstop
 ```
 
-## Videos
+### Videos
 If you want to see what I've described here in action, watch the [dotnetFlix video](https://youtu.be/YJZGh53-on8) I've recorded about this or [the recording of my talk about this at DotNext St. Petersburg in May 2019](https://youtu.be/qWUINCZHs6E).
+
+## Linkerd
+
+Linkerd is an open-source service mesh implementation that runs on Kubernetes (among others). See [https://linkerd.io](https://linkerd.io) for more information.
+
+> I advise you to uninstall Istio from you Kubernetes cluster when you want to use Linkerd. Although both meshes can run side-by-side, it will save you a lot of CPU and memory when you uninstall Istio.
+
+### Installation
+
+#### Download the Linkerd CLI
+
+1. Download the latest stable Linkerd CLI from the [Linkerd releases page on GitHub](https://github.com/linkerd/linkerd2/releases/).
+1. Extract the archive into a folder.
+1. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
+
+#### Install Linkerd onto your Kubernetes cluster
+
+Before we can use the Linkerd service-mesh, we need to add several Linkerd components to our Kubernetes cluster.
+
+1. Open a command-prompt.
+
+1. Validate your Kubernetes cluster:
+   ```PowerShell
+   linkerd check --pre
+   ```
+
+   If checks are not succesful, check out the Linkerd documentation for troubleshooting tips.
+
+1. Install the Linkerd Custom Resource Definitions:
+
+   ```PowerShell
+   linkerd install --crds | kubectl apply -f -
+   ```
+
+1. Install the Linkerd control-plane:
+
+   ```PowerShell
+   linkerd install | kubectl apply -f -
+   ```
+
+1. Check whether the installation was successfull:
+
+   ```PowerShell
+   linkerd check
+   ```
+
+
+#### Install observability tools
+
+By default, observability tools (dashboards) are not installed with Linkerd. For making sure we can see what's going on with our application, we install the necessary observability tools. 
+
+1. Install the Linkerd Dashboard:
+
+   ```PowerShell
+   linkerd viz install | kubectl apply -f -
+   ```
+
+1. Check the installation:
+   ```PowerShell
+   linkerd check
+   ```
+
+Now you can start the Linkerd dashboard by executing the following command:
+
+```PowerShell
+linkerd viz dashboard &
+```
+
+### Start the application
+
+Execute the following steps to start the application:
+
+1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+
+1. Issue the following command:
+
+   ```PowerShell
+   start-all.ps1 -linkerd
+   ```
+
+   on Windows or
+
+   ```PowerShell
+   start-all.sh --linkerd
+   ```
+
+   on Linux.
+
+The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying the `linkerd` switch on the command-line, the following Istio specific config-files are used:
+
+| Config file                           | Description                                           |
+| :------------------------------------ | :---------------------------------------------------- |
+| customermanagementapi-v1-linkerd.yaml | Creates the CustomerManagement v1 deployment          |
+| customermanagementapi-v2-linkerd.yaml | Creates the CustomerManagement v2 deployment          |
+| customermanagementapi-svc.yaml        | Creates the CustomerManagement service                |
+| vehiclemanagementapi-linkerd.yaml     | Creates the VehicleManagement deployment and service  |
+| workshopmanagementapi-linkerd.yaml    | Creates the WorkshopManagement deployment and service |
+| webapp-linkerd.yaml                   | Creates the WebApp deployment and service             |
+
+These files are similar to the non-mesh versions, but they contain an annotation that will make sure Linkerd will inject a sidecar container upon deployment:
+
+```yaml
+annotations:
+   linkerd.io/inject: enabled
+```
+
+On the Kubernetes cluster, the following setup will be running:
+
+![](img/k8s-cluster-linkerd.png)
+![](img/k8s-legend.png)
+
+### Test the application
+
+Follow the steps below to test the application functionality:
+
+- Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
+- See [Logging](Logging "Logging") to learn how to get to the application logging.
+- In the logging you might see some errors during start-up. See [Resiliency](Resiliency "Resiliency") to learn where these errors are coming from.
+
+You can start the Linkerd Dashboard to see the service-mesh metrics:
+
+```PowerShell
+linkerd viz dashboard &
+```
+
