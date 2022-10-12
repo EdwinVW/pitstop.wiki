@@ -1,6 +1,6 @@
 This will describe how to run the Pitstop solution using a Service Mesh.
 
->This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application using Kubernetes](Run%20the%20application%20using%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh.
+>This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application using Kubernetes](Run%20the%20application%20on%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh.
 
 ## Service mesh introduction
 A service mesh is an infra-structure layer that will handle all communication between services in a distributed (or microservices) based system. This enables you to handle all kinds of cross-cutting concerns like: monitoring, security, traffic-routing, resiliency, etcetera. And the cool thing is that it does this on an infrastructure (network) level and it's transparent for you as a developer: you don't have to change anything in your application.
