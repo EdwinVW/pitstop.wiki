@@ -18,61 +18,23 @@ Istio is an open-source service mesh implementation that runs on Kubernetes (amo
 
 ### Installation
 
-#### Download the Istio CLI
+The repository contains a script for installing Istio into your Kubernetes cluster:
 
-1. Download the latest Istio CLI from the [Istio releases page on GitHub](https://github.com/istio/istio/releases).
-2. Extract the archive into a folder.
-3. Make sure you can access this folder from anywhere (e.g. add it the the global `Path` environment-variable in Windows).
+1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
 
-#### Install Istio onto your Kubernetes cluster
-Before we can use the Istio service-mesh, we need to add several Istio components to our Kubernetes cluster.
-
-1. Open a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo.
-2. Create the Istio namespace:
+2. Issue the following command:
 
    ```PowerShell
-   kubectl create namespace istio-system
+   install-istio.ps1
    ```
 
-3. Install the Istio control-plane:
+   on Windows or
 
    ```PowerShell
-   istioctl install --set profile=demo
+   install-istio.sh
    ```
 
-4. Check whether or not all Isio control-plane pods are running or completed:
-
-   ```PowerShell
-   kubectl get pods -n istio-system
-   ```
-
-   You can also check this by inspecting the resources in the istio-system namespace using the Kubernetes Dashboard.
-
-#### Install observability tools
-
-By default, observability tools (dashboards) are not installed with Istio. For making sure we can see what's going on with our application, we install the necessary observability tools. Make sure you replace `<release>` with the same release number (only `major.minor`) as the CLI you installed earlier. 
-
-1. Install Prometheus:
-
-   ```PowerShell
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/prometheus.yaml
-   ```
-
-2. Install Grafana:
-   ```PowerShell
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/grafana.yaml
-   ```
-
-3. Install Kiali:
-   ```PowerShell
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/kiali.yaml
-   ```
-   > Sometimes, this command can yield some errors. Just try again until it shows no errors anymore.
-
-4. Install Jaeger:
-   ```PowerShell
-   kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-<release>/samples/addons/jaeger.yaml
-   ```
+   on MacOS / Linux.
 
 ### Start the application
 Execute the following steps to start the application:
@@ -88,12 +50,13 @@ Execute the following steps to start the application:
    ```PowerShell
    start-all.sh --istio
    ```
-   on Linux.
+   on MacOS / Linux.
 
 The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying the `istio` switch on the command-line, the following Istio specific config-files are used:
 
 | Config file | Description |
 |:-|:-|
+| sqlserver-istio.yaml | Creates the SQL Server deployment |
 | customermanagementapi-v1-istio.yaml | Creates the CustomerManagement v1 deployment |
 | customermanagementapi-v2-istio.yaml | Creates the CustomerManagement v2 deployment |
 | customermanagementapi-svc.yaml | Creates the CustomerManagement service |
@@ -112,6 +75,8 @@ On the Kubernetes cluster, the following setup will be running:
 
 ![](img/k8s-cluster-istio.png)
 ![](img/k8s-legend.png)
+
+> SQL Server is omitted from the diagrams to prevent cluttering. The focus is on the Web App and API services.
 
 ### Check the status of the application
 You can check whether or not the application was started successfully using the Kubernetes CLI. Execute the following command: `kubectl get pods -n pitstop`. This will show you an overview of all the pods that are started in the Pitstop namespace. You should see something like this:
@@ -211,7 +176,7 @@ In order to see what's going on in our cluster, we will use Kiali. Execute the f
 2. Select *Versioned App Graph* display mode.
 3. Select *Traffic Animation* from the *Display* drop-down. You will see the traffic from the load-test flowing though the components.
 4. Select *Requests percentage* in the *edge-labels* drop-down. You will actually see the percentages of traffic flowing through the application.
-5. Hide the logserver by typing `name = logserver.pitstop.svc.cluster.local` in the *Hide...* textbox.
+5. Hide the rabbitmq and logserver by typing `name = logserver or name = rabbitmq` in the *Hide...* textbox.
 
 ![Kiali config](img/istio-kiali-config.png)
 
@@ -313,7 +278,28 @@ To stop all the Pitstop components, execute the script `stop-all.ps1` or `stop-a
 kubectl get pods -n pitstop
 ```
 
+### Uninstall Istio
+
+The repository contains a script for completely removing Istio from your Kubernetes cluster:
+
+1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
+
+2. Issue the following command:
+
+   ```PowerShell
+   uninstall-istio.ps1
+   ```
+
+   on Windows or
+
+   ```PowerShell
+   uninstall-istio.sh
+   ```
+
+   on MacOS / Linux.
+
 ### Videos
+
 If you want to see what I've described here in action, watch the [dotnetFlix video](https://youtu.be/YJZGh53-on8) I've recorded about this or [the recording of my talk about this at DotNext St. Petersburg in May 2019](https://youtu.be/qWUINCZHs6E).
 
 ## Linkerd
