@@ -20,7 +20,7 @@ Istio is an open-source service mesh implementation that runs on Kubernetes (amo
 
 The repository contains a script for installing Istio into your Kubernetes cluster:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
+1. Open up a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo. 
 
 2. Issue the following command:
 
@@ -39,7 +39,7 @@ The repository contains a script for installing Istio into your Kubernetes clust
 ### Start the application
 Execute the following steps to start the application:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+1. Open up a command-prompt and change the current folder to the `src/k8s/scripts` folder within the Pitstop repo.
 2. Issue the following command:
 
    ```PowerShell
@@ -100,7 +100,7 @@ Istio offers several ways of looking at traffic using different monitoring capab
 
 In order to use the Istio monitoring tools, you need to forward some ports. I have created a script to do this for the Kubernetes Dashboard and the the Istio dashboards:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+1. Open up a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo.
 2. Issue the following command:
 
    ```PowerShell
@@ -159,7 +159,7 @@ If you haven't added any data into the Pitstop web-app, first you need to do tha
 
 Execute the following steps to start the load-test.
 
-1. Open a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+1. Open a command-prompt and change the current folder to the `src/k8s/scripts` folder within the Pitstop repo.
 2. Start the load-test by executing the command:
 
    ```PowerShell
@@ -272,7 +272,7 @@ By deleting the Istio virtual service, the underlying Kubernetes service will re
 If you go to the Pitstop web-app and open the details of a customer on the customer-tab, you will see a medal indicating the customer's loyalty-status in about 50% of the time (you have to refresh a couple of times).
 
 ### Stop the application
-To stop all the Pitstop components, execute the script `stop-all.ps1` or `stop-all.sh`. This script will use kubectl to delete all the Pitstop components from the cluster. Give all the pods some time to terminate. You can check whether or not everything has been deleted by getting all components in the Pitstop namespace:
+To stop all the Pitstop components, execute the script `stop-all.ps1` or `stop-all.sh` in the `src/k8s/scripts` folder. This script will use kubectl to delete all the Pitstop components from the cluster. Give all the pods some time to terminate. You can check whether or not everything has been deleted by getting all components in the Pitstop namespace:
 
 ```PowerShell
 kubectl get pods -n pitstop
@@ -282,7 +282,7 @@ kubectl get pods -n pitstop
 
 The repository contains a script for completely removing Istio from your Kubernetes cluster:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo. 
+1. Open up a command-prompt and change the current folder to the `src/k8s/istio` folder within the Pitstop repo. 
 
 2. Issue the following command:
 
@@ -373,7 +373,7 @@ linkerd viz dashboard &
 
 Execute the following steps to start the application:
 
-1. Open up a command-prompt and change the current folder to the `src/k8s` folder within the Pitstop repo.
+1. Open up a command-prompt and change the current folder to the `src/k8s/scripts` folder within the Pitstop repo.
 
 1. Issue the following command:
 

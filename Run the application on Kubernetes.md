@@ -4,7 +4,7 @@ This will describe how to run the Pitstop solution using Kubernetes.
 
 Execute the following steps to start the application:
 - Make sure your have satisfied the [Prerequisites](Prerequisites) (also for Kubernetes) and you have built all the Docker images as described in [Building the Docker images](Building%20the%20Docker%20images). You can also pull the images from the Pitstop repo available in Docker Hub.
-- Open up a Powershell window and go to the `Pitstop/src/k8s` folder.
+- Open up a Powershell window and go to the `Pitstop/src/k8s/scripts` folder.
 - Issue the following command:
   ```
   start-all.ps1 -nomesh
