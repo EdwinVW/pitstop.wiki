@@ -300,7 +300,7 @@ The repository contains a script for completely removing Istio from your Kuberne
 
 ### Videos
 
-If you want to see what I've described here in action, watch the [dotnetFlix video](https://youtu.be/YJZGh53-on8) I've recorded about this or [the recording of my talk about this at DotNext St. Petersburg in May 2019](https://youtu.be/qWUINCZHs6E).
+If you want to see what I've described here in action, watch the [dotnetFlix video](https://youtu.be/YJZGh53-on8) I've recorded about this or [the recording of my talk about this at NDC London in February 2024](https://www.youtube.com/watch?v=adzdJB_zr98).
 
 ## Linkerd
 
