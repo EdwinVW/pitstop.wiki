@@ -18,8 +18,8 @@ Istio is used to build a service-mesh for the entire Pitstop application. It is 
 **RabbitMQ**  
 RabbitMQ is used as message-broker. I use a default RabbitMQ Docker image (including management) from Docker Hub (`rabbitmq:3-management`). See [https://www.rabbitmq.com/](https://www.rabbitmq.com/ "RabbitMQ web-site") for more info.
 
-**Azure SQL Edge**  
-The database server used to host all databases is Azure SQL Edge. In this sample application, I chose to use a single SQL Server instance for hosting all databases. In a production environment you could choose for a setup with multiple instances to enable fail-over scenarios in case of an emergency.
+**SQL Server**  
+The database server used to host all databases is SQL Server. In this sample application, I chose to use a single SQL Server instance for hosting all databases. In a production environment you could choose for a setup with multiple instances to enable fail-over scenarios in case of an emergency.
 
 **MailDev**  
 To simulate sending emails, I use MailDev. This test-server acts as both an SMTP Server as a POP3 server and offers a website to see the mails that were sent. No emails are actually sent when using this test-server. I use the default MailDev Docker image from Docker Hub (`djfarrelly/maildev`). See [https://github.com/djfarrelly/MailDev](https://github.com/djfarrelly/MailDev "MailDev Github repo") for more info.
@@ -51,5 +51,5 @@ XUnit is a unit-testing framework. It is used in the WorkshopManagementAPI.UnitT
 **Moq**  
 Moq is a mocking framework. It is used in the WorkshopManagementAPI.UnitTests project. See [https://github.com/Moq/moq4/wiki/Quickstart](https://github.com/Moq/moq4/wiki/Quickstart) for more info.
 
-**Selenium**  
-Selenium is a UI testing framework for driving a browser or application in an automated test. It is used in the UITest project. See [https://www.seleniumhq.org/](https://www.seleniumhq.org/) for more info.  
+**Playwright**  
+Playwright is a UI testing framework for driving a browser or application in an automated test. It is used in the UITest project. See the [Playwright website](https://playwright.dev/dotnet/) for more info.  
