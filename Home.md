@@ -9,11 +9,13 @@ The primary goal of this sample is to demonstrate several software-architecture 
 * Domain Driven Design (DDD)  
 * Eventual Consistency  
 
-and how to use container-technologies like:
+how to use container-technologies like:
 - Docker
 - Kubernetes
 - Istio (service-mesh)
 - Linkerd (service-mesh)
+
+and how to implement automated UI tests
 
 ![](img/pitstop-garage.png)
 
