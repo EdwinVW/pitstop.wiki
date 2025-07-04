@@ -45,8 +45,8 @@ Swashbuckle is used for auto-generating Swagger documentation and a test-ui for 
 **Dapper**  
 Dapper is used in several services as lightweight ORM layer. See [https://github.com/StackExchange/Dapper](https://github.com/StackExchange/Dapper "Dapper Github repo") for more info.
 
-**XUnit**  
-XUnit is a unit-testing framework. It is used in the WorkshopManagementAPI.UnitTests project. See [https://xunit.github.io](https://xunit.github.io) for more info.
+**MSTest**  
+MSTest is the Microsoft unit-testing framework. It is used in the WorkshopManagementAPI.UnitTests project.
 
 **Moq**  
 Moq is a mocking framework. It is used in the WorkshopManagementAPI.UnitTests project. See [https://github.com/Moq/moq4/wiki/Quickstart](https://github.com/Moq/moq4/wiki/Quickstart) for more info.
