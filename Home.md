@@ -15,7 +15,7 @@ how to use container-technologies like:
 - Istio (service-mesh)
 - Linkerd (service-mesh)
 
-and how to implement automated UI tests
+and how to implement automated UI tests.
 
 ![](img/pitstop-garage.png)
 
