@@ -1,9 +1,9 @@
 The Pitstop solution contains 2 types of tests: unit-tests and UI tests. 
 
-Unit-tests exist for the WorkshopManagementAPI (core domain) and are situated in the *WorkshopManagement.UnitTests* project. There are tests for the domain classes and for the command-handlers. You can run the tests by executing the following steps:
+Unit-tests projects exist for the WorkshopManagementAPI (core domain), Notification service and Invoice service. You can run the tests by executing the following steps:
 
 - Open a command-prompt.
-- Change the current-folder to the *src/WorkshopManagement.UnitTests* folder within the repo.
+- Change the current-folder to the *src/[Service].UnitTests* folder within the repo.
 - Execute the following command: `dotnet test`.
 
 The UI tests are situated in the *UITest* project. This project contains some tests that test the following functionality: all the menu-buttons in the UI, adding a customer, adding a vehicle, adding a maintenance-job and finishing a maintenance-job. It does this by automating the browser using [Playwright](https://playwright.dev/dotnet/). These tests are mainly used for integration-/regression-testing. You can run the tests by executing the following steps:
