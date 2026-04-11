@@ -6,6 +6,8 @@ Unit-tests projects exist for the WorkshopManagementAPI (core domain), Notificat
 - Change the current-folder to the *src/[Service].UnitTests* folder within the repo.
 - Execute the following command: `dotnet test`.
 
+> The unit-tests use test-data builders to generate random data for the tests. These builders use generic random value generators in the TestUtils project.
+
 The UI tests are situated in the *UITest* project. This project contains some tests that test the following functionality: all the menu-buttons in the UI, adding a customer, adding a vehicle, adding a maintenance-job and finishing a maintenance-job. It does this by automating the browser using [Playwright](https://playwright.dev/dotnet/). These tests are mainly used for integration-/regression-testing. You can run the tests by executing the following steps:
 
 - Start the application as described above.
