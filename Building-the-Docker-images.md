@@ -22,8 +22,6 @@ Make sure your have satisfied the [Prerequisites](Prerequisites).
 **Volumes**  
 The data of the infrastructural components (SQL Server and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers.
 
-> The `RebuildAllDockerImages` script also creates two named Docker volumes (`sqlserverdata` and `rabbitmqdata`), but `docker-compose.yml` does not use them.
-
 **Base images**  
 All the Pitstop docker images are built based on .NET base images:
 
