@@ -26,7 +26,7 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 		- **StopAndRemoveAllContainers.ps1** / **StopAndRemoveAllContainers.sh** : stops and removes all containers.
 	- **TestUtils** - utilities used in Unit- and UI-tests.
 	- **TimeService** - the service that lets "the world" know a certain period of time has passed. The current implementation only supports days. 
-	- **UITest** - UI tests (using Selenium) for integration-/regression-testing.
+	- **UITest** - UI tests (using Playwright) for integration-/regression-testing.
 	- **VehicleManagementAPI** - the Web API for managing vehicle data.
 	- **WebApp** - the front-end web-application used by the end-users of the system (employees of PitStop garage).
 	- **WorkshopManagement.UnitTests** - the unit-tests for the WorkshopManagement domain.
