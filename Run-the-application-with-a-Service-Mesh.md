@@ -1,6 +1,6 @@
 This will describe how to run the Pitstop solution using a Service Mesh.
 
->This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application using Kubernetes](Run%20the%20application%20on%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh.
+>This description assumes you have used Pitstop using Kubernetes (a.k.a. 'k8s') by following the description in [Run the application on Kubernetes](Run%20the%20application%20on%20Kubernetes). If this is not the case, please follow the instructions in this description and you have Pitstop running successfully on Kubernetes to make sure you have satisfied all the prerequisites for running the service-mesh.
 
 ## Service mesh introduction
 A service mesh is an infra-structure layer that will handle all communication between services in a distributed (or microservices) based system. This enables you to handle all kinds of cross-cutting concerns like: monitoring, security, traffic-routing, resiliency, etcetera. And the cool thing is that it does this on an infrastructure (network) level and it's transparent for you as a developer: you don't have to change anything in your application.
@@ -56,6 +56,7 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kuberne
 
 | Config file | Description |
 |:-|:-|
+| pitstop-namespace-istio.yaml | Creates the pitstop namespace |
 | sqlserver-istio.yaml | Creates the SQL Server deployment |
 | customermanagementapi-v1-istio.yaml | Creates the CustomerManagement v1 deployment |
 | customermanagementapi-v2-istio.yaml | Creates the CustomerManagement v2 deployment |
@@ -113,7 +114,7 @@ In order to use the Istio monitoring tools, you need to forward some ports. I ha
    ```
    on Linux.
 
-   This will make sure you can access all the dashboards (including the Kubernetes dashboard).
+   This will make sure you can access all the dashboards (including the Kubernetes dashboard). Next to Grafana and Kiali (described below), this also exposes the Jaeger distributed-tracing dashboard on [http://localhost:16686](http://localhost:16686).
 
 > You can examine the *start-dashboards* script to see how to expose ports for using the dashboards.
 
@@ -163,10 +164,12 @@ Execute the following steps to start the load-test.
 2. Start the load-test by executing the command:
 
    ```PowerShell
-   start-loadtest lt
+   start-load-test.ps1 lt
    ```
 
-The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `k8s` folder in parallel with random intervals.
+   The load-test script is only available as a PowerShell script. You can stop the load-test by executing `stop-load-test.ps1 lt`.
+
+The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `k8s/scripts` folder in parallel with random intervals.
 
 ##### Open Kiali
 In order to see what's going on in our cluster, we will use Kiali. Execute the following steps to open the Kiali graph:
@@ -389,10 +392,11 @@ Execute the following steps to start the application:
 
    on Linux.
 
-The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying the `linkerd` switch on the command-line, the following Istio specific config-files are used:
+The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kubernetes config-files as when starting the app using Kubernetes. But by specifying the `linkerd` switch on the command-line, the following Linkerd specific config-files are used:
 
 | Config file                           | Description                                           |
 | :------------------------------------ | :---------------------------------------------------- |
+| pitstop-namespace-linkerd.yaml        | Creates the pitstop namespace                         |
 | customermanagementapi-v1-linkerd.yaml | Creates the CustomerManagement v1 deployment          |
 | customermanagementapi-v2-linkerd.yaml | Creates the CustomerManagement v2 deployment          |
 | customermanagementapi-svc.yaml        | Creates the CustomerManagement service                |

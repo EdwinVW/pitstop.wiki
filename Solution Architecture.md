@@ -7,6 +7,8 @@ I've created a solution architecture diagram which shows all the moving parts in
 ## PitStop Web App
 The web application is the front-end for the system. Users can manage customers, vehicles and the planning for the workshop from this front-end. The front-end will only communicate with the different APIs in the system and has no knowledge of the message-broker or any other services.
 
+> The WebApp does reference the *Pitstop.Infrastructure.Messaging* package, but only to reuse its command and event base-types for the messages it sends to the APIs. It contains no RabbitMQ code.
+
 ## Customer Management Service
 This service offers an API that is used to manage Customers in the system. For now, only CREATE and READ functionality (list and single by unique Id) is implemented. 
 
@@ -37,6 +39,7 @@ This is an API that is used to manage Maintenance Jobs in the system. Because we
 
 This service handles the following commands:
 
+- RegisterPlanning
 - PlanMaintenanceJob
 - FinishMaintenanceJob
 

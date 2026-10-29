@@ -6,4 +6,4 @@ The application targets the employees of Pitstop and supports their daily tasks.
 - Sending notifications to customers if their vehicle is scheduled for a maintenance-job. 
 - Sending invoices to customers for finished maintenance-jobs.
 
-The domain and functionality of this application is not very complex. You can only add new items and updating or deleting items is not implemented. This is fully intentional because the primary goal of this sample solution is to focus on the architectural concepts and not the functional depth of the application.
+The domain and functionality of this application is not very complex. You can only add new items, with one exception: a maintenance-job can be finished (which updates its status). Further updating and deleting of items is not implemented. This is fully intentional because the primary goal of this sample solution is to focus on the architectural concepts and not the functional depth of the application.

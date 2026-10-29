@@ -10,4 +10,4 @@ If you are running Docker Desktop on WSL2 on Windows, you can configure the maxi
 If you want to use Kubernetes to run the Pitstop application, you need a Kubernetes cluster to run it on. Fortunately, Docker Desktop offers a way to run Kubernetes locally on your machine. To enable Kubernetes, check the *Enable Kubernetes* check-box on the *Kubernetes* tab of the Docker settings dialog.
 
 ## Additional prerequisites for using Istio as service-mesh
-All the scripts for running the application using Istio are available in the repo, so you can run the application with an Istio service mesh. In the description of how to run Pitstop using a service-mesh, 
+All the scripts for running the application using Istio are available in the repo, so you can run the application with an Istio service mesh. The installation of Istio itself is described in [Run the application with a Service Mesh](Run%20the%20application%20with%20a%20Service%20Mesh).

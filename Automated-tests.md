@@ -10,7 +10,7 @@ Unit-tests projects exist for the WorkshopManagementAPI (core domain), Notificat
 > The unit-tests use test-data builders to generate random data for the tests. These builders use generic random value generators in the TestUtils project.
 
 **UI Tests**  
-The UI tests are situated in the *UITest* project. This project contains some tests that test the following functionality: all the menu-buttons in the UI, adding a customer, adding a vehicle, adding a maintenance-job and finishing a maintenance-job. It does this by automating the browser using [Playwright](https://playwright.dev/dotnet/). These tests are mainly used for integration-/regression-testing. 
+The UI tests are situated in the *UITest* project. This project contains a single end-to-end scenario test (`Full_MaintenanceJob_Process`) that walks through the UI: it registers a customer, a vehicle and a maintenance-job (including cancelling and restarting each registration form), finishes the maintenance-job and verifies that its status changes from *Planned* to *Completed*. Along the way it uses the menu-buttons of the UI to navigate between the screens. It does this by automating the browser using [Playwright](https://playwright.dev/dotnet/). These tests are mainly used for integration-/regression-testing. 
 
 > ⚠️ CAUTION!  
 > The UITest clears all data from the databases before it starts. This is to make sure there is a consistent starting point for the test. If you have data in the databases you want to keep, backup this before running the UITests.

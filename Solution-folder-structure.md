@@ -13,10 +13,19 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 	- **CustomerManagementAPI** : the Web API for managing customer data ("CRM").
 	- **Infrastructure.Messaging** - an infrastructural library that offers messaging capabilities using 	RabbitMQ. 
 	- **InvoiceService** - the service that sends invoices for executed maintenance.
-	- **K8S** - the Kubernetes manifest files for running the application on Kubernetes.  
+	- **InvoiceService.UnitTests** - the unit-tests for the InvoiceService.
+	- **k8s** - the Kubernetes manifest files for running the application on Kubernetes.  
 		- **scripts** - scripts for starting and stopping the application and some utility scripts.  
+			- **start-all.ps1** / **start-all.sh** and **stop-all.ps1** / **stop-all.sh** : start and stop the entire application (with or without service-mesh).
+			- **start-infra.ps1** / **start-infra.sh** : start only the infrastructural components (RabbitMQ, SQL Server, Seq and the mail-server).
+			- **start-load-test.ps1** / **stop-load-test.ps1** : start and stop a load-test (PowerShell only). The URIs that are called are defined in **loadtest-uris.txt**.
 		- **istio** - scripts for running the application with an Istio service-mesh on Kubernetes.  
+			- **install-istio.ps1** / **install-istio.sh** and **uninstall-istio.ps1** / **uninstall-istio.sh** : install / uninstall Istio (the version is defined in **istio-version.txt**).
+			- **disable-default-istio-injection.ps1** / **disable-default-istio-injection.sh** : make sure sidecars are only injected into pods that are annotated for it.
+			- **start-dashboards.ps1** / **start-dashboards.sh** and **stop-dashboards.ps1** / **stop-dashboards.sh** : start / stop port-forwarding for the Kubernetes and Istio dashboards.
 	- **NotificationService** - the service that sends customers a notification when they have an appointment.
+	- **NotificationService.UnitTests** - the unit-tests for the NotificationService.
+	- **rabbitmq** - the RabbitMQ configuration file (`rabbitmq.conf`) that is used by Docker Compose. It specifies the RabbitMQ credentials.
 	- **scripts** - several utility scripts.
 		- **ClearDatabases.sql** : a sql script to empty all the SQL databases of the solution.
 		- **RebuildAllDockerImages.ps1** / **RebuildAllDockerImages.sh** : do a docker build of all the projects in the solution.
@@ -24,6 +33,7 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 		- **StartSolution.ps1** / **StartSolution.sh** : run the project in the background, and start tailing the logs for all the containers. You can crtl-c from viewing the logs, and the the containers keep running.
 		- **StartSolutionWithLocalAPIs.ps1** / **StartSolutionWithLocalAPIs.sh** : run the project in the background and publish the ports of the API services to `localhost` for easy acces to their swagger UI. When using this script, scaling API services to multiple instances is not supported (a port can only be exposed once on `localhost`).
 		- **StopAndRemoveAllContainers.ps1** / **StopAndRemoveAllContainers.sh** : stops and removes all containers.
+		- **push-images.ps1** / **push-images.sh** : push the Pitstop Docker images to Docker Hub.
 	- **TestUtils** - utilities used in Unit- and UI-tests.
 	- **TimeService** - the service that lets "the world" know a certain period of time has passed. The current implementation only supports days. 
 	- **UITest** - UI tests (using Playwright) for integration-/regression-testing.
