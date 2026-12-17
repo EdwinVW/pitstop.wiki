@@ -3,20 +3,25 @@ The `src` folder contains several files and sub-folders. Most folders correspond
 In all the descriptions on this wiki, I assume that you are working from **Visual Studio Code**. 
 
 - **Files**
+	- **Directory.Packages.props** : central NuGet package management; defines the versions of all NuGet packages used by the projects in the solution.
 	- **docker-compose.yml** : the docker-compose file for running the application with docker compose.
 	- **docker-compose.local.yml** : the docker-compose file for running the application with docker compose for debugging.
 	- **dotnet-aspnet-base-dockerfile** - docker file for the ASP.NET runtime base image used by the Pitstop images.
 	- **dotnet-runtime-base-dockerfile** - docker file for the .NET runtime base image used by the Pitstop images.
-	- **dotnet-sdk-base-dockerfile** - docker file for the .NET SDK base image used for building the Pitstop images.
+	- **dotnet-sdk-base-dockerfile** - docker file for the .NET SDK base image used for building the Pitstop images. It contains the `Directory.Packages.props` file so it is used when restoring NuGet packages.
+	- **global.json** : specifies the .NET SDK version used for building the solution.
+	- **pitstop.sln** : the Visual Studio solution file containing all the projects.
+	- **Pitstop.code-workspace** : the Visual Studio Code workspace file (uses `pitstop.sln` as the default solution).
+	- **solution-architecture.png** : a picture of the solution architecture.
 - **Folders**
 	- **AuditlogService** : the AuditLog service.
 	- **CustomerManagementAPI** : the Web API for managing customer data ("CRM").
 	- **Infrastructure.Messaging** - an infrastructural library that offers messaging capabilities using 	RabbitMQ. 
 	- **InvoiceService** - the service that sends invoices for executed maintenance.
 	- **InvoiceService.UnitTests** - the unit-tests for the InvoiceService.
-	- **k8s** - the Kubernetes manifest files for running the application on Kubernetes.  
+	- **k8s** - the Kubernetes manifest files for running the application on Kubernetes. Manifests with an `-istio` or `-linkerd` postfix are the variants used when running with that service-mesh.  
 		- **scripts** - scripts for starting and stopping the application and some utility scripts.  
-			- **start-all.ps1** / **start-all.sh** and **stop-all.ps1** / **stop-all.sh** : start and stop the entire application (with or without service-mesh).
+			- **start-all.ps1** / **start-all.sh** and **stop-all.ps1** / **stop-all.sh** : start and stop the entire application. `start-all` requires an argument that specifies the service-mesh to use: `--nomesh`, `--istio` or `--linkerd`.
 			- **start-infra.ps1** / **start-infra.sh** : start only the infrastructural components (RabbitMQ, SQL Server, Seq and the mail-server).
 			- **start-load-test.ps1** / **stop-load-test.ps1** : start and stop a load-test (PowerShell only). The URIs that are called are defined in **loadtest-uris.txt**.
 		- **istio** - scripts for running the application with an Istio service-mesh on Kubernetes.  
@@ -28,11 +33,12 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 	- **rabbitmq** - the RabbitMQ configuration file (`rabbitmq.conf`) that is used by Docker Compose. It specifies the RabbitMQ credentials.
 	- **scripts** - several utility scripts.
 		- **ClearDatabases.sql** : a sql script to empty all the SQL databases of the solution.
-		- **RebuildAllDockerImages.ps1** / **RebuildAllDockerImages.sh** : do a docker build of all the projects in the solution.
+		- **RebuildAllDockerImages.ps1** / **RebuildAllDockerImages.sh** : do a docker build of the base images and all the projects in the solution. Pass `--no-cache` to build the images without using the docker build cache.
 		- **RemoveUnusedImages.ps1** / **RemoveUnusedImages.sh** : removes "dangling" docker images (without a name).
 		- **StartSolution.ps1** / **StartSolution.sh** : run the project in the background, and start tailing the logs for all the containers. You can crtl-c from viewing the logs, and the the containers keep running.
 		- **StartSolutionWithLocalAPIs.ps1** / **StartSolutionWithLocalAPIs.sh** : run the project in the background and publish the ports of the API services to `localhost` for easy acces to their swagger UI. When using this script, scaling API services to multiple instances is not supported (a port can only be exposed once on `localhost`).
 		- **StopAndRemoveAllContainers.ps1** / **StopAndRemoveAllContainers.sh** : stops and removes all containers.
+		- **UpdateDependencies.ps1** / **UpdateDependencies.sh** : updates vulnerable NuGet packages (including transitive dependencies) using `dotnet package update --vulnerable`.
 		- **push-images.ps1** / **push-images.sh** : push the Pitstop Docker images to Docker Hub.
 	- **TestUtils** - utilities used in Unit- and UI-tests.
 	- **TimeService** - the service that lets "the world" know a certain period of time has passed. The current implementation only supports days. 
