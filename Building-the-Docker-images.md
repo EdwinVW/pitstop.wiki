@@ -17,9 +17,30 @@ Make sure your have satisfied the [Prerequisites](Prerequisites).
 >To try out a change to the package before it is published, use the `SwitchPackageSource` script in the `Infrastructure.Messaging` folder. `SwitchPackageSource local` packs the library into a local feed and points the solution (and the .NET SDK base image) at it. `SwitchPackageSource online` switches back to the published package. Switch back before you commit! See `DEVELOPMENT.md` in that folder for the details.
 
 - Build docker images
-   Open up a Powershell window and go to the `Pitstop/src/scripts` folder. Then execute the `RebuildAllDockerImages` script (`RebuildAllDockerImages.ps1` on Windows, `RebuildAllDockerImages.sh` on MacOS / Linux). The script changes to the `src` folder by itself. This will rebuild all the Docker images for all the projects. Watch the output for any errors. After the images are built, you could check whether they are all there using the `docker images` command. This should yield something like this: 
+   Open up a Powershell window and go to the `Pitstop/src/scripts` folder. Then execute the `RebuildAllDockerImages` script (`RebuildAllDockerImages.ps1` on Windows, `RebuildAllDockerImages.sh` on MacOS / Linux). The script changes to the `src` folder by itself. This will rebuild all the Docker images for all the projects. Watch the output for any errors. After the images are built, you could check whether they are all there using the `docker images` command. To only show the Pitstop images, use the following command:
 
-   ![](img/docker-images.png)
+   ```
+   docker images --format "{{.Repository}}:{{.Tag}}" | grep pitstop | sort
+   ```
+
+   This should yield the following list (the base images and an image per service):
+
+   ```
+   pitstop-dotnet-aspnet-base:1.0
+   pitstop-dotnet-runtime-base:1.0
+   pitstop-dotnet-sdk-base:1.0
+   pitstop/auditlogservice:1.0
+   pitstop/customermanagementapi:1.0
+   pitstop/invoiceservice:1.0
+   pitstop/notificationservice:1.0
+   pitstop/timeservice:1.0
+   pitstop/vehiclemanagementapi:1.0
+   pitstop/webapp:1.0
+   pitstop/workshopmanagementapi:1.0
+   pitstop/workshopmanagementeventhandler:1.0
+   ```
+
+   > On Windows (PowerShell), use `docker images --format "{{.Repository}}:{{.Tag}}" | Select-String pitstop | Sort-Object` instead.
 
 **Volumes**  
 The data of the infrastructural components (SQL Server and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers. The same goes for the audit log files written by the Auditlog service (`src/.containerdata/auditlog`).
