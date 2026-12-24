@@ -6,7 +6,7 @@ Pitstop is an event-driven system: the services communicate by publishing and ha
 
 Together this gives **at-least-once delivery**: every message arrives, but it can (rarely) arrive more than once.
 
-All the messaging plumbing lives in the *Pitstop.Infrastructure.Messaging* library (version 7.0.0 and up). See the [README of the library](https://github.com/EdwinVW/pitstop/blob/main/src/Infrastructure.Messaging/README.md) for all the details.
+All the messaging plumbing lives in the *Pitstop.Infrastructure.Messaging* library. See the [README of the library](https://github.com/EdwinVW/pitstop/blob/main/src/Infrastructure.Messaging/README.md) for all the details.
 
 ## Transactional outbox
 When an API stores data and then publishes an event about it, there are two writes involved: one to the database and one to the message-broker. These can't be done in a single transaction. So if the broker is unavailable right after the database commit, the data is stored but the event is never published. Downstream services (like the Invoice and Notification service) will never hear about it. This is known as the *dual write* problem.
@@ -41,6 +41,8 @@ builder.Services.UseRabbitMQMessagePublisher(builder.Configuration);
 builder.Services.AddOutbox(sp => new EfOutboxStore(sp.GetRequiredService<CustomerManagementDBContext>()));
 ```
 
+> The outbox stores of the Customer and Vehicle API store each event as JSON. The dispatcher reads it back as a `JsonNode` (System.Text.Json DOM) and publishes it as-is, so the published message is byte-for-byte the JSON that was stored. See [Message serialization](#message-serialization) below.
+
 You can see the outbox at work by stopping the RabbitMQ container and registering a customer in the web-app. The registration succeeds. Once you start RabbitMQ again, the `CustomerRegistered` event is published within a couple of seconds.
 
 ## Dead-lettering
@@ -68,3 +70,24 @@ That's why all consumers in Pitstop are idempotent:
 - The **WorkshopManagementAPI** rejects a maintenance-job with an id that already exists in the planning.
 
 > The Invoice service has one known edge case: when it crashes after sending an invoice email, but before marking the invoice as sent, the invoice is sent twice. For Presto Print that's a matter of throwing away one printed invoice.
+
+## Message serialization
+Messages are serialized to JSON with **System.Text.Json**, using the `MessageSerializer` class of the messaging library. All publishers and consumers use this class, so they always agree on the format:
+
+- Property names are **PascalCase** and are read case-insensitively.
+- Enums are written as **camelCase text**.
+- Dates are ISO 8601 (`DateTime` and `DateOnly`).
+
+A consumer deserializes the message body to a `JsonNode` first, reads the message id for logging and then converts it to the message type it handles:
+
+```csharp
+JsonNode messageNode = MessageSerializer.Deserialize(message);
+string messageId = MessageSerializer.GetMessageId(messageNode);
+var customerRegistered = MessageSerializer.Deserialize<CustomerRegistered>(messageNode);
+```
+
+The messages (commands and events) are classes with `public readonly` fields that are set through a single constructor. System.Text.Json ignores fields by default, so every serializer in Pitstop (messaging, event store, APIs and the web-app's Refit clients) sets `IncludeFields = true`. Without it, a message is serialized as `{}`.
+
+> The customer and vehicle info in the *PlanMaintenanceJob* command and the *MaintenanceJobPlanned* event are value tuples. Their element names don't exist at runtime, so in the JSON they show up as `Item1`, `Item2` and `Item3`.
+
+The *WorkshopManagementAPI* uses the same conventions for its event store (indented JSON).

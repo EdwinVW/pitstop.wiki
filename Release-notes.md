@@ -9,7 +9,8 @@ The version number is shown on the *Home* and *About* pages of the web-app.
 - Messages are published using a **transactional outbox**. An API stores its events in the same transaction as its data, and a background dispatcher publishes them. A RabbitMQ outage no longer blocks HTTP requests or loses events. See [Reliable messaging](Reliable%20messaging).
 - Messages that can't be handled are **dead-lettered** instead of silently lost. Every queue gets a `<queue>.dlx` exchange and a `<queue>.dlq` queue.
 - All consumers are **idempotent**, so a message that arrives twice does no harm.
-- The *Pitstop.Infrastructure.Messaging* package is version **7.0.0**. It contains the dead-lettering, the outbox and a prefetch setting. The publisher and handler are registered as singletons (one connection per service instead of one per request).
+- The *Pitstop.Infrastructure.Messaging* package is version **8.0.0**. It contains the dead-lettering, the outbox and a prefetch setting. The publisher and handler are registered as singletons (one connection per service instead of one per request).
+- All JSON serialization uses **System.Text.Json** instead of Newtonsoft.Json: the messages on the bus, the outbox, the event store, the APIs and the web-app's Refit clients. Messages keep their PascalCase JSON (enums as camelCase text). `MessageSerializer.Deserialize` now returns a `JsonNode` instead of a `JObject` (a breaking change, hence version 8.0.0 of the package). Consumers deserialize with `MessageSerializer.Deserialize<T>(node)` and read the message id with `MessageSerializer.GetMessageId(node)`.
 - The *DayHasPassed* event contains the date of the day that just started (field `Date`). The Time service publishes it at the first check after local midnight (instead of 24 hours after it started).
 
 ### Services
@@ -18,6 +19,7 @@ The version number is shown on the *Home* and *About* pages of the web-app.
 - **WorkshopManagementEventHandler:** one database error no longer stops the handling of all subsequent events (it uses a `DbContext` per message).
 - **Auditlog service:** Seq only gets the message type and id (no personal data). The audit log files are stored on a volume, so they survive a recreated container.
 - **APIs:** errors are returned as `ProblemDetails` with the correct HTTP status codes: 400 for invalid input, 404 for unknown items and 409 for business-rule violations, duplicates and concurrency conflicts. The Customer and Vehicle APIs validate their input.
+- **APIs:** requests and responses are serialized with System.Text.Json (ASP.NET Core web defaults: camelCase, case-insensitive reads). Enums in responses stay numeric, except the `status` of a maintenance-job, which is text.
 - **WorkshopManagement domain:** 2 new business rules. A maintenance-job must start on the date of the planning, and a maintenance-job id must be unique within the planning. License numbers are stored in upper case.
 - All databases are created or migrated once at startup, instead of on every request. The event store timestamps are stored in UTC.
 
@@ -39,6 +41,9 @@ The version number is shown on the *Home* and *About* pages of the web-app.
 If you already ran a previous version of Pitstop on your machine, take these steps once:
 
 1. Rebuild all the Docker images using the `RebuildAllDockerImages` script (the base images have changed). See [Building the Docker images](Building%20the%20Docker%20images).
-2. Stop the application and delete the `src/.containerdata/rabbitmq` folder. RabbitMQ 4 can't start on data written by RabbitMQ 3. And the existing queues must be recreated anyway, because they now have a dead-letter exchange (RabbitMQ refuses to redeclare an existing queue with different arguments). Messages that are still in the queues are lost.
-3. Start the application. The existing databases are upgraded automatically at startup (new columns and tables, `nvarchar` instead of `text`). Existing invoices and events are considered *sent* / *published*, so they are not sent again.
-4. When you use the Kubernetes service-mesh demo: there is no `pitstop/customermanagementapi:2.0` image anymore. The v2 manifests use the `1.0` image with an environment variable.
+2. Stop the application and delete the complete `src/.containerdata` folder (SQL Server, RabbitMQ and audit log data). Existing data is not migrated, you start with an empty system:
+   - RabbitMQ 4 can't start on data written by RabbitMQ 3. And the existing queues must be recreated anyway, because they now have a dead-letter exchange (RabbitMQ refuses to redeclare an existing queue with different arguments). Messages that are still in the queues are lost.
+   - The event store, the outbox tables and the audit log contain JSON written by Newtonsoft.Json. Pitstop 2.0 only reads and writes JSON with System.Text.Json and doesn't convert the existing data.
+3. Start the application. The databases are created automatically at startup.
+4. When you run on Kubernetes: delete the `auditlog-pvc` persistent volume claim (or the complete `pitstop` namespace) before you deploy the new version, for the same reason.
+5. When you use the Kubernetes service-mesh demo: there is no `pitstop/customermanagementapi:2.0` image anymore. The v2 manifests use the `1.0` image with an environment variable.

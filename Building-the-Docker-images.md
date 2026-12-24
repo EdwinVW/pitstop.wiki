@@ -45,7 +45,7 @@ Make sure your have satisfied the [Prerequisites](Prerequisites).
 **Volumes**  
 The data of the infrastructural components (SQL Server and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers. The same goes for the audit log files written by the Auditlog service (`src/.containerdata/auditlog`).
 
-> When you upgrade from a version of Pitstop that used RabbitMQ 3, delete the `src/.containerdata/rabbitmq` folder once before starting the application. RabbitMQ 4 can't start on data written by RabbitMQ 3. See the [Release notes](Release%20notes) for more info.
+> When you upgrade from a Pitstop version before 2.0, delete the complete `src/.containerdata` folder once before starting the application. RabbitMQ 4 can't start on data written by RabbitMQ 3, and the existing event store, outbox and audit log data (written with Newtonsoft.Json) is not migrated. See the [Release notes](Release%20notes) for more info.
 
 **Base images**  
 All the Pitstop docker images are built based on .NET base images:

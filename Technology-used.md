@@ -33,8 +33,11 @@ Seq is a central log server that can aggregate logging from several different lo
 **Polly**  
 Polly is used to make sure the services are resilient to outages of other services. It offers automatic retry, time-out and circuit-breaker logic that is used at every interaction with resources that could be down (database, message-broker, mail-server, other services). All code uses Polly resilience pipelines (`ResiliencePipeline` with `ExecuteAsync`). In the web application, it is used in a `DelegatingHandler` that retries failed GET requests to the Web APIs (POST requests are never retried). See [Resiliency](Resiliency) for more info. See [https://github.com/App-vNext/Polly](https://github.com/App-vNext/Polly "Polly Github repo") for more info.
 
+**System.Text.Json**  
+All JSON serialization uses System.Text.Json, which is part of .NET (no extra package): the messages on the message-broker, the outbox, the event store, the Web APIs and the Refit clients of the web application. Because the messages are classes with `public readonly` fields, every serializer sets `IncludeFields = true`. See [Reliable messaging](Reliable%20messaging#message-serialization) for the message format. See [https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview "System.Text.Json docs") for more info.
+
 **Refit**  
-Refit is used to simplify calling REST APIs. The web application only defines an interface per API; the HTTP clients are generated and registered using *Refit.HttpClientFactory*. See [https://github.com/paulcbetts/refit](https://github.com/paulcbetts/refit "Refit Github repo") for more info. 
+Refit is used to simplify calling REST APIs. The web application only defines an interface per API; the HTTP clients are generated and registered using *Refit.HttpClientFactory*. The request and response bodies are serialized using Refit's System.Text.Json serializer (`SystemTextJsonContentSerializer`). See [https://github.com/paulcbetts/refit](https://github.com/paulcbetts/refit "Refit Github repo") for more info. 
 
 **SwashBuckle**  
 Swashbuckle is used for auto-generating Swagger documentation and a test-ui for the ASP.NET Web APIs. See [https://github.com/domaindrivendev/Swashbuckle](https://github.com/domaindrivendev/Swashbuckle "Swashbuckle Github repo") for more info.
