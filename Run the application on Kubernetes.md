@@ -31,9 +31,9 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the following Ku
 | timeservice.yaml | Creates the TimeService deployment |
 | notificationservice.yaml | Creates the NotificationService deployment |
 | workshopmanagementeventhandler.yaml | Creates the WorkshopManagementEventHandler deployment |
-| auditlogservice.yaml | Creates the AuditLogService deployment |
+| auditlogservice.yaml | Creates the AuditLogService deployment and a persistent volume claim for the audit log files |
 | customermanagementapi-v1.yaml | Creates the CustomerManagement v1 deployment |
-| customermanagementapi-v2.yaml | Creates the CustomerManagement v2 deployment |
+| customermanagementapi-v2.yaml | Creates the CustomerManagement v2 deployment (the same image as v1, with the loyalty-level feature switched on) |
 | customermanagementapi-svc.yaml | Creates the CustomerManagement service |
 | vehiclemanagementapi.yaml | Creates the VehicleManagement deployment and service |
 | workshopmanagementapi.yaml | Creates the WorkshopManagement deployment and service |
@@ -50,6 +50,8 @@ You can check whether or not the application was started successfully using the 
 ![](img/k8s-running.png)
 
 It could take some time for pods to get up & running so you could see some other statuses in the list.
+
+> The audit log files of the AuditLogService are stored on a persistent volume (claim `auditlog-pvc`, 1 GB) that uses the default storage-class of the cluster. Because this volume can only be attached to 1 pod at a time, the deployment uses the `Recreate` strategy: when you update it, the old pod is stopped before the new one is started.
 
 Next steps:
 - Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.

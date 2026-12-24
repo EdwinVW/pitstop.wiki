@@ -1,16 +1,46 @@
 The Pitstop solution contains 2 types of tests: unit-tests and UI tests. 
 
 **Unit-tests**  
-Unit-tests projects exist for the WorkshopManagementAPI (core domain), Notification service and Invoice service. You can run the tests by executing the following steps:
+Every service, the messaging library and the web-app have their own unit-test project:
+
+| Project | What is tested |
+|:--|:--|
+| *AuditlogService.UnitTests* | Writing the audit log (file per day, no personal data in the logging). |
+| *CustomerManagementAPI.UnitTests* | The controller (validation, status codes, duplicates), the outbox store and the loyalty-level feature flag. |
+| *Infrastructure.Messaging.UnitTests* | Reading the configuration, acking / dead-lettering messages and the outbox dispatcher. |
+| *InvoiceService.UnitTests* | Creating and (re)sending invoices, and the SMTP retry logic. |
+| *NotificationService.UnitTests* | Sending notifications, and the SMTP retry logic. |
+| *TimeService.UnitTests* | Publishing the *DayHasPassed* event at the date boundary. |
+| *VehicleManagementAPI.UnitTests* | The controller (validation, status codes, duplicates) and the outbox store. |
+| *WebApp.UnitTests* | The controllers, the retry handler for the API calls and the handling of API errors. |
+| *WorkshopManagement.UnitTests* | The WorkshopManagement domain (core domain), the command handlers, the API controller, the exception handling and the event store type registry. |
+| *WorkshopManagementEventHandler.UnitTests* | Building the read-model, including handling duplicate events. |
+
+You can run all the unit-tests at once by executing the following steps:
 
 - Open a command-prompt.
-- Change the current-folder to the *src/[Service].UnitTests* folder within the repo.
-- Execute the following command: `dotnet test`.
+- Change the current-folder to the *src* folder within the repo.
+- Execute the following command: `dotnet test pitstop.sln`.
 
-> The unit-tests use test-data builders to generate random data for the tests. These builders use generic random value generators in the TestUtils project.
+You can also run the tests of a single project by executing `dotnet test` in the *src/[Project].UnitTests* folder.
+
+> The unit-tests use test-data builders to generate random data for the tests. These builders use generic random value generators in the TestUtils project. This project also contains a `FakeTimeProvider` that is used for testing time-related logic without waiting for the clock.
+
+> The tests that need a database use Entity Framework Core with an in-memory SQLite database. The SQL Server specific code (like the event store and the Dapper repositories) is not covered by the unit-tests. That is covered by the UI test, which runs against the complete application.
+
+> Running `dotnet test pitstop.sln` also runs the UI test. That test fails when the application is not running (see below). To run only the unit-tests, exclude the UI test using a filter:
+>
+> ```
+> dotnet test pitstop.sln --filter "FullyQualifiedName!~UITest"
+> ```
+>
+> This skips every test whose fully qualified name contains `UITest` (the UI test lives in the `Pitstop.UITest` namespace). For the UITest project, `dotnet test` reports *No test matches the given testcase filter*. That's expected: it means the filter did its job.
 
 **UI Tests**  
 The UI tests are situated in the *UITest* project. This project contains a single end-to-end scenario test (`Full_MaintenanceJob_Process`) that walks through the UI: it registers a customer, a vehicle and a maintenance-job (including cancelling and restarting each registration form), finishes the maintenance-job and verifies that its status changes from *Planned* to *Completed*. Along the way it uses the menu-buttons of the UI to navigate between the screens. It does this by automating the browser using [Playwright](https://playwright.dev/dotnet/). These tests are mainly used for integration-/regression-testing. 
+
+Because Pitstop is eventually consistent, a newly registered vehicle shows up on the *schedule maintenance* page only after the *WorkshopManagementEventHandler* has handled the *VehicleRegistered* event. The test doesn't wait a fixed amount of time for this, but reloads the page until the vehicle is available (with a time-out of 30 seconds).
+
 
 > ⚠️ CAUTION!  
 > The UITest clears all data from the databases before it starts. This is to make sure there is a consistent starting point for the test. If you have data in the databases you want to keep, backup this before running the UITests.

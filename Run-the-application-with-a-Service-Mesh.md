@@ -146,6 +146,8 @@ You can use Istio for routing traffic through you app components. This enables a
 
 In order to experiment with some of these capabilities, I've added a v2 of the CustomerManagementAPI service to Pitstop. This version will return an additional field in the customer-data that indicates the customer loyalty-status based on historical sales (bronze, silver or gold). The web-app has been altered to be able to show this information on the customer details screen. A medal is shown indicating the loyalty-status.
 
+> The v2 is not a separate Docker image. Both versions run the same `pitstop/customermanagementapi:1.0` image, but the v2 deployment switches on the loyalty-level feature using the environment variable `Features__LoyaltyLevel=true` (the feature is off by default). The `version` labels on the deployments are what the service-mesh uses for routing the traffic.
+
 In the next couple of steps you will use Istio to release the v2 into "production" gradually. Make sure you have the application running as described above.
 
 ##### Start load-test
@@ -195,7 +197,7 @@ In order to deploy v2 of the CustomerManagementAPI, execute the following steps:
    kubectl apply -f customermanagementapi-v2-istio.yaml
    ```
 
-3. Open the Kiali graph and wait until the CustomerManagementAPI v2 deployment appears. You will see some traffic from v2 to the database. This is the CustomerManagementAPI checking whether the necessary database and tables are available in the database. After some time the traffic from v2 will stop.
+3. Open the Kiali graph and wait until the CustomerManagementAPI v2 deployment appears. You will see some traffic from v2 to the database. This is the CustomerManagementAPI checking whether the necessary database and tables are available in the database. After that you will keep seeing a small trickle of traffic from v2 to the database: this is the outbox dispatcher that checks every 5 seconds for events that still need to be published (see [Reliable messaging](Reliable%20messaging)). But no traffic from the end-users reaches v2.
 
 Why is no traffic flowing to v2 you might ask yourself. Well, this is because this CustomerManagementAPI service explicitly uses 'version: v1' in its label selector:
 

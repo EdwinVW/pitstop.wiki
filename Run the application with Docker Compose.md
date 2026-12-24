@@ -8,7 +8,9 @@ Execute the following steps to start the application:
    docker-compose up
    ```
 
-   This will start the solution with a single instance of the API services.
+   This will start the solution with a single instance of the API services. Docker Compose first starts RabbitMQ and SQL Server and waits until they report *healthy*. Only then the services are started. So don't worry if it takes a little while before you see logging from the services.
+
+> If you upgrade from a previous version of Pitstop, check the [Release notes](Release%20notes) first. You need to rebuild the images and delete the existing RabbitMQ data once.
 
 Next steps:
 - Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.
@@ -25,6 +27,8 @@ If you want to start the solution with multiple instances of the API services ru
 docker-compose up -d --scale customermanagementapi=2 --scale vehiclemanagementapi=2 --scale workshopmanagementapi=3
 ```
 This uses the *scale* argument to specify the number of instances of each services that must be started. The docker-compose networking stack will automatically load-balance the requests over the available instances. From the client perspective nothing needs to change. It can still communicate with a service by using the container-name specified in the `docker-compose.yml` file (e.g. `workshopmanagementapi`) as if there was only 1 instance. But when you look at the started containers, you will see multiple instances running with a name that is postfixed with a number (e.g. `workshopmanagementapi_1`, `workshopmanagementapi_2`).
+
+> When multiple instances of an API run, each instance has its own outbox dispatcher (see [Reliable messaging](Reliable%20messaging)). Because they share the same database, an event can occasionally be published twice. That's fine: all consumers are idempotent.
 
 ### Running with APIs exposed on localhost
 In order to make sure the APIs are reachable from localhost, start the solution using the *docker-compose.local.yml* override file. You do this by starting the solution using the following command: `docker-compose -f docker-compose.yml -f docker-compose.local.yml up`. This will make sure that the ports used by the API services are exposed to the host so you can access them directly from the browser.

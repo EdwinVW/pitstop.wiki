@@ -2,7 +2,7 @@ In order to run the application you need to take several steps. This description
 
 Make sure your have satisfied the [Prerequisites](Prerequisites).
 
-> In the `docker-compose.yml` file in the root of the solution folder there are some credentials specified for components that need them. These are also used by the different services that use these components (specified in config files): SQL Server login: sa / 8jkGh47hnDw89H@q8LN2, Rabbit MQ login: rabbitmquser / DEBmbwkSrzy9D1T9cJfa
+> In the `docker-compose.yml` file in the root of the solution folder there are some credentials specified for components that need them. These are also used by the different services that use these components (specified in config files): SQL Server login: sa / 8jkGh47hnDw89H@q8LN2, Rabbit MQ login: rabbitmquser / DEBmbwkSrzy9D1T9cJfa. These are demo credentials only: don't reuse them outside a local demo environment! The *Credentials (demo only)* section in the root README of the repo describes what a real deployment would do instead.
 
 - Satisfy prerequisites
     - Make sure you have Docker installed and running smoothly on your machine. This sample only uses Linux based containers. Also make sure everything is configured correctly in order to pull Docker images from the public Docker hub.
@@ -13,6 +13,8 @@ Make sure your have satisfied the [Prerequisites](Prerequisites).
 - Open the PitStop solution in Visual Studio Code.  
 
 >To prevent project-references between projects in the solution, I've published the *Infrastructure.Messaging* package on NuGet. The NuGet feed is read-only. So if you want to make changes to the InfraStructure package, create a pull request with the necessary changes (don't forget to update the version of the package). I will then push the latest version of the package to NuGet.
+>
+>To try out a change to the package before it is published, use the `SwitchPackageSource` script in the `Infrastructure.Messaging` folder. `SwitchPackageSource local` packs the library into a local feed and points the solution (and the .NET SDK base image) at it. `SwitchPackageSource online` switches back to the published package. Switch back before you commit! See `DEVELOPMENT.md` in that folder for the details.
 
 - Build docker images
    Open up a Powershell window and go to the `Pitstop/src/scripts` folder. Then execute the `RebuildAllDockerImages` script (`RebuildAllDockerImages.ps1` on Windows, `RebuildAllDockerImages.sh` on MacOS / Linux). The script changes to the `src` folder by itself. This will rebuild all the Docker images for all the projects. Watch the output for any errors. After the images are built, you could check whether they are all there using the `docker images` command. This should yield something like this: 
@@ -20,7 +22,9 @@ Make sure your have satisfied the [Prerequisites](Prerequisites).
    ![](img/docker-images.png)
 
 **Volumes**  
-The data of the infrastructural components (SQL Server and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers.
+The data of the infrastructural components (SQL Server and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers. The same goes for the audit log files written by the Auditlog service (`src/.containerdata/auditlog`).
+
+> When you upgrade from a version of Pitstop that used RabbitMQ 3, delete the `src/.containerdata/rabbitmq` folder once before starting the application. RabbitMQ 4 can't start on data written by RabbitMQ 3. See the [Release notes](Release%20notes) for more info.
 
 **Base images**  
 All the Pitstop docker images are built based on .NET base images:
@@ -35,7 +39,7 @@ In order to be able to define the version of the base-images to use in one place
 - `dotnet-runtime-base-dockerfile`
 - `dotnet-aspnet-base-dockerfile`
 
-You can change the version of the .NET base-images to use for all the services at once by changing these files.
+You can change the version of the .NET base-images to use for all the services at once by changing these files. The ASP.NET base-image also installs `curl`, which is used by the `HEALTHCHECK` in the Dockerfiles of the APIs and the web-app (see [Health monitoring](Health%20monitoring)).
 
 You can see the commands that create the Pitstop specific base-images in the `RebuildAllDockerImages` script:
 
@@ -56,5 +60,8 @@ FROM pitstop-dotnet-runtime-base:1.0
 
 # ...
 ```
+
+**Web-app front-end**  
+The Dockerfile of the web-app also builds the front-end. It installs the front-end libraries with `pnpm install --frozen-lockfile` (exactly the versions in `pnpm-lock.yaml`), runs `pnpm audit --audit-level high` and bundles everything with `pnpm run build` (Vite). The build fails when a front-end library has a known vulnerability with a high or critical severity.
 
 **So make sure you always use the `RebuildAllDockerImages` script to build the Docker images!!**

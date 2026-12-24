@@ -3,3 +3,5 @@ To make sure you can see what's going on with the application, a lot of informat
 ![](img/seq.png)
 
 See [https://docs.getseq.net/docs/query-syntax](https://docs.getseq.net/docs/query-syntax) for more information on how to use the Seq console to search and filter the logging information.
+
+> The Auditlog service only sends the type and id of each message it receives to Seq. The full messages contain personal customer data (names, addresses, email addresses), so those are only written to the audit log files (in `src/.containerdata/auditlog` when running with Docker Compose).

@@ -6,6 +6,9 @@ To run everything on 1 machine, you need to make sure enough resources (CPU and 
 
 If you are running Docker Desktop on WSL2 on Windows, you can configure the maximum available resources for Docker using a `.wslconfig` config file. See [this article](https://docs.microsoft.com/en-us/windows/wsl/wsl-config) for more information.
 
+## Additional prerequisites for building and running outside Docker
+If you want to build the solution or run the unit-tests on your machine (outside of Docker), you need the .NET SDK version that is specified in the `global.json` file in the `src` folder. If you also want to run the web-app outside of Docker, you need [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) for building its front-end (see the `README.md` in the `src/WebApp` folder). The Docker build of the web-app takes care of this by itself.
+
 ## Additional prerequisites for running on Kubernetes
 If you want to use Kubernetes to run the Pitstop application, you need a Kubernetes cluster to run it on. Fortunately, Docker Desktop offers a way to run Kubernetes locally on your machine. To enable Kubernetes, check the *Enable Kubernetes* check-box on the *Kubernetes* tab of the Docker settings dialog.
 

@@ -15,8 +15,14 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 	- **solution-architecture.png** : a picture of the solution architecture.
 - **Folders**
 	- **AuditlogService** : the AuditLog service.
+	- **AuditlogService.UnitTests** - the unit-tests for the AuditlogService.
 	- **CustomerManagementAPI** : the Web API for managing customer data ("CRM").
-	- **Infrastructure.Messaging** - an infrastructural library that offers messaging capabilities using 	RabbitMQ. 
+	- **CustomerManagementAPI.UnitTests** - the unit-tests for the CustomerManagementAPI.
+	- **Infrastructure.Messaging** - an infrastructural library that offers messaging capabilities using RabbitMQ, including dead-lettering and a transactional outbox (see [Reliable messaging](Reliable%20messaging)). It is published as the NuGet package *Pitstop.Infrastructure.Messaging*.
+		- **README.md** : usage documentation and release notes of the package.
+		- **DEVELOPMENT.md** : how to test a change to the library in the Pitstop solution before the package is published.
+		- **SwitchPackageSource.ps1** / **SwitchPackageSource.sh** : switch the solution between the published package (`online`) and a package packed from the local source (`local`). Use `status` to see which one is in use.
+	- **Infrastructure.Messaging.UnitTests** - the unit-tests for the Infrastructure.Messaging library.
 	- **InvoiceService** - the service that sends invoices for executed maintenance.
 	- **InvoiceService.UnitTests** - the unit-tests for the InvoiceService.
 	- **k8s** - the Kubernetes manifest files for running the application on Kubernetes. Manifests with an `-istio` or `-linkerd` postfix are the variants used when running with that service-mesh.  
@@ -30,9 +36,9 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 			- **start-dashboards.ps1** / **start-dashboards.sh** and **stop-dashboards.ps1** / **stop-dashboards.sh** : start / stop port-forwarding for the Kubernetes and Istio dashboards.
 	- **NotificationService** - the service that sends customers a notification when they have an appointment.
 	- **NotificationService.UnitTests** - the unit-tests for the NotificationService.
-	- **rabbitmq** - the RabbitMQ configuration file (`rabbitmq.conf`) that is used by Docker Compose. It specifies the RabbitMQ credentials.
+	- **rabbitmq** - the RabbitMQ configuration file (`rabbitmq.conf`) that is used by Docker Compose. It specifies the RabbitMQ credentials (demo only).
 	- **scripts** - several utility scripts.
-		- **ClearDatabases.sql** : a sql script to empty all the SQL databases of the solution.
+		- **ClearDatabases.sql** : a sql script to empty all the SQL databases of the solution (including the outbox tables).
 		- **RebuildAllDockerImages.ps1** / **RebuildAllDockerImages.sh** : do a docker build of the base images and all the projects in the solution. Pass `--no-cache` to build the images without using the docker build cache.
 		- **RemoveUnusedImages.ps1** / **RemoveUnusedImages.sh** : removes "dangling" docker images (without a name).
 		- **StartSolution.ps1** / **StartSolution.sh** : run the project in the background, and start tailing the logs for all the containers. You can crtl-c from viewing the logs, and the the containers keep running.
@@ -42,9 +48,13 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 		- **push-images.ps1** / **push-images.sh** : push the Pitstop Docker images to Docker Hub.
 	- **TestUtils** - utilities used in Unit- and UI-tests.
 	- **TimeService** - the service that lets "the world" know a certain period of time has passed. The current implementation only supports days. 
+	- **TimeService.UnitTests** - the unit-tests for the TimeService.
 	- **UITest** - UI tests (using Playwright) for integration-/regression-testing.
 	- **VehicleManagementAPI** - the Web API for managing vehicle data.
-	- **WebApp** - the front-end web-application used by the end-users of the system (employees of PitStop garage).
-	- **WorkshopManagement.UnitTests** - the unit-tests for the WorkshopManagement domain.
+	- **VehicleManagementAPI.UnitTests** - the unit-tests for the VehicleManagementAPI.
+	- **WebApp** - the front-end web-application used by the end-users of the system (employees of PitStop garage). The front-end libraries are managed with pnpm (`package.json`, `pnpm-lock.yaml`) and bundled with Vite (`vite.config.js`) from the `Assets` folder into `wwwroot/dist`. See the `README.md` in this folder for the available commands.
+	- **WebApp.UnitTests** - the unit-tests for the WebApp.
+	- **WorkshopManagement.UnitTests** - the unit-tests for the WorkshopManagement domain and the WorkshopManagementAPI.
 	- **WorkshopManagementAPI** - the Web API for managing workshop data.
 	- **WorkshopManagementEventHandler** - the event-handler picking up events and creating the read-model for the WorkshopManagement bounded-context.
+	- **WorkshopManagementEventHandler.UnitTests** - the unit-tests for the WorkshopManagementEventHandler.

@@ -7,6 +7,7 @@
 	- [Solution Architecture](Solution%20Architecture)  
 	- [Solution folder structure](Solution%20folder-structure)
 	- [Technology used](Technology%20used)  
+	- [Reliable messaging](Reliable%20messaging)  
 - Running the application  
 	- [Prerequisites](Prerequisites)  
 	- [Building the Docker images](Building%20the%20Docker%20images)  
@@ -20,5 +21,6 @@
 	- [Automatic database creation](Automatic%20database%20creation)    
 	- [Health Monitoring](Health%20monitoring)  
 - Repository  
+	- [Release notes](Release%20notes)  
 	- [Contributing](Contributing)  
 	- [Disclaimer](Disclaimer)  

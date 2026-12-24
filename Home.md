@@ -8,6 +8,7 @@ The primary goal of this sample is to demonstrate several software-architecture 
 * Event sourcing  
 * Domain Driven Design (DDD)  
 * Eventual Consistency  
+* Reliable messaging (transactional outbox, dead-lettering, idempotent consumers)  
 
 how to use container-technologies like:
 - Docker
@@ -16,6 +17,8 @@ how to use container-technologies like:
 - Linkerd (service-mesh)
 
 and how to implement automated UI tests.
+
+> Pitstop 2.0 is out! See the [Release notes](Release%20notes) for what has changed (and what to do when you upgrade an existing installation).
 
 ![](img/pitstop-garage.png)
 
