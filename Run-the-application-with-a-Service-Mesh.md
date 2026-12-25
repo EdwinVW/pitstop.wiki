@@ -57,7 +57,7 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kuberne
 | Config file | Description |
 |:-|:-|
 | pitstop-namespace-istio.yaml | Creates the pitstop namespace |
-| sqlserver-istio.yaml | Creates the SQL Server deployment |
+| postgres-istio.yaml | Creates the PostgreSQL deployment and service. The service port is named `tcp-postgres`, so Istio treats the traffic as plain TCP |
 | customermanagementapi-v1-istio.yaml | Creates the CustomerManagement v1 deployment |
 | customermanagementapi-v2-istio.yaml | Creates the CustomerManagement v2 deployment |
 | customermanagementapi-svc.yaml | Creates the CustomerManagement service |
@@ -77,7 +77,7 @@ On the Kubernetes cluster, the following setup will be running:
 ![](img/k8s-cluster-istio.png)
 ![](img/k8s-legend.png)
 
-> SQL Server is omitted from the diagrams to prevent cluttering. The focus is on the Web App and API services.
+> PostgreSQL is omitted from the diagrams to prevent cluttering. The focus is on the Web App and API services.
 
 ### Check the status of the application
 You can check whether or not the application was started successfully using the Kubernetes CLI. Execute the following command: `kubectl get pods -n pitstop`. This will show you an overview of all the pods that are started in the Pitstop namespace. You should see something like this:
@@ -169,7 +169,13 @@ Execute the following steps to start the load-test.
    start-load-test.ps1 lt
    ```
 
-   The load-test script is only available as a PowerShell script. You can stop the load-test by executing `stop-load-test.ps1 lt`.
+   on Windows or
+
+   ```bash
+   start-load-test.sh lt
+   ```
+
+   on MacOS / Linux. You can stop the load-test by executing `stop-load-test.ps1 lt` (or `stop-load-test.sh lt`).
 
 The load-test will hit all URIs defined in the file `loadtest-uris.txt` in the `k8s/scripts` folder in parallel with random intervals.
 
@@ -399,6 +405,7 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the same Kuberne
 | Config file                           | Description                                           |
 | :------------------------------------ | :---------------------------------------------------- |
 | pitstop-namespace-linkerd.yaml        | Creates the pitstop namespace                         |
+| postgres-linkerd.yaml                 | Creates the PostgreSQL deployment and service         |
 | customermanagementapi-v1-linkerd.yaml | Creates the CustomerManagement v1 deployment          |
 | customermanagementapi-v2-linkerd.yaml | Creates the CustomerManagement v2 deployment          |
 | customermanagementapi-svc.yaml        | Creates the CustomerManagement service                |

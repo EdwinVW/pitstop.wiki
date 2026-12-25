@@ -26,7 +26,7 @@ You can also run the tests of a single project by executing `dotnet test` in the
 
 > The unit-tests use test-data builders to generate random data for the tests. These builders use generic random value generators in the TestUtils project. This project also contains a `FakeTimeProvider` that is used for testing time-related logic without waiting for the clock.
 
-> The tests that need a database use Entity Framework Core with an in-memory SQLite database. The SQL Server specific code (like the event store and the Dapper repositories) is not covered by the unit-tests. That is covered by the UI test, which runs against the complete application.
+> The tests that need a database use Entity Framework Core with an in-memory SQLite database. For every `DbContext` there are also model tests that check the PostgreSQL specific mapping (lowercase table and column names, and the `timestamp` / `timestamptz` column types of the date/time properties). The hand-written PostgreSQL SQL (like the event store and the Dapper repositories) and the EF Core migrations are not covered by the unit-tests: there are no tests against a real PostgreSQL server. That is covered by the UI test, which runs against the complete application.
 
 > Running `dotnet test pitstop.sln` also runs the UI test. That test fails when the application is not running (see below). To run only the unit-tests, exclude the UI test using a filter:
 >
@@ -43,7 +43,7 @@ Because Pitstop is eventually consistent, a newly registered vehicle shows up on
 
 
 > ⚠️ CAUTION!  
-> The UITest clears all data from the databases before it starts. This is to make sure there is a consistent starting point for the test. If you have data in the databases you want to keep, backup this before running the UITests.
+> The UITest clears all data from the databases before it starts (it truncates the tables of every database, including the outbox tables). This is to make sure there is a consistent starting point for the test. It connects to PostgreSQL on `localhost:5433` (Docker Compose) or `localhost:30000` (Kubernetes) and uses the first one that answers. If you have data in the databases you want to keep, backup this before running the UITests.
 
 
 You can run the tests by executing the following steps:

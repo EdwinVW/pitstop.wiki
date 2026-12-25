@@ -21,6 +21,5 @@
 	- [Automatic database creation](Automatic%20database%20creation)    
 	- [Health Monitoring](Health%20monitoring)  
 - Repository  
-	- [Release notes](Release%20notes)  
 	- [Contributing](Contributing)  
 	- [Disclaimer](Disclaimer)  

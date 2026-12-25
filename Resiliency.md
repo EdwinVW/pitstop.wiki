@@ -1,11 +1,11 @@
-In places where the services access external resources (e.g. RabbitMQ, SQL Server or the mail-server), I have added retry logic to cope with stuff not being up & running when accessing it. This retry logic is implemented using [Polly](https://github.com/App-vNext/Polly) resilience pipelines.
+In places where the services access external resources (e.g. RabbitMQ, PostgreSQL or the mail-server), I have added retry logic to cope with stuff not being up & running when accessing it. This retry logic is implemented using [Polly](https://github.com/App-vNext/Polly) resilience pipelines.
 
 ## Startup
-When the solution starts, Docker Compose first waits until RabbitMQ and SQL Server report *healthy* (see [Health monitoring](Health%20monitoring)) before it starts the services. Every service initializes (or migrates) its database once at startup, before it starts handling requests or messages.
+When the solution starts, Docker Compose first waits until RabbitMQ and PostgreSQL report *healthy* (see [Health monitoring](Health%20monitoring)) before it starts the services. Every service initializes (or migrates) its database once at startup, before it starts handling requests or messages.
 
 You could still see a couple of *Error connecting to RabbitMQ (attempt 1 of 10). Retrying in 5 sec.* and *Error connecting to DB. Retrying in 10 sec.* messages in the logging. This is expected and not a problem. This is Polly doing its work to make sure that failures that occur when calling a component that is still starting up are handled gracefully.
 
-Sometimes though when you run the application for the first time, starting and initializing SQL Server takes a lot longer. So you could run into the situation that starting and initializing the SQL Server takes longer than the configured retries. In that case, the service will not start and logs an error. Just restart the containers that stopped (or stop and restart all of them).
+Sometimes though when you run the application for the first time, starting and initializing PostgreSQL takes a lot longer (for instance on a slow machine, or on Kubernetes where there is no `depends_on`). So you could run into the situation that starting and initializing PostgreSQL takes longer than the configured retries. In that case, the service will not start and logs an error. Just restart the containers that stopped (or stop and restart all of them).
 
 ## Runtime
 Once the application is running, the following mechanisms keep it going when something fails:

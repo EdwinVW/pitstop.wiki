@@ -2,7 +2,7 @@ In order to run the application you need to take several steps. This description
 
 Make sure your have satisfied the [Prerequisites](Prerequisites).
 
-> In the `docker-compose.yml` file in the root of the solution folder there are some credentials specified for components that need them. These are also used by the different services that use these components (specified in config files): SQL Server login: sa / 8jkGh47hnDw89H@q8LN2, Rabbit MQ login: rabbitmquser / DEBmbwkSrzy9D1T9cJfa. These are demo credentials only: don't reuse them outside a local demo environment! The *Credentials (demo only)* section in the root README of the repo describes what a real deployment would do instead.
+> In the `docker-compose.yml` file in the root of the solution folder there are some credentials specified for components that need them. These are also used by the different services that use these components (specified in config files): PostgreSQL login: postgres / 8jkGh47hnDw89H@q8LN2, Rabbit MQ login: rabbitmquser / DEBmbwkSrzy9D1T9cJfa. These are demo credentials only: don't reuse them outside a local demo environment! The *Demo credentials* section in the [arc42 cross-cutting concepts](https://github.com/EdwinVW/pitstop/blob/main/docs/arc42/08-cross-cutting-concepts.md#demo-credentials) of the repo describes what a real deployment would do instead.
 
 - Satisfy prerequisites
     - Make sure you have Docker installed and running smoothly on your machine. This sample only uses Linux based containers. Also make sure everything is configured correctly in order to pull Docker images from the public Docker hub.
@@ -43,9 +43,9 @@ Make sure your have satisfied the [Prerequisites](Prerequisites).
    > On Windows (PowerShell), use `docker images --format "{{.Repository}}:{{.Tag}}" | Select-String pitstop | Sort-Object` instead.
 
 **Volumes**  
-The data of the infrastructural components (SQL Server and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers. The same goes for the audit log files written by the Auditlog service (`src/.containerdata/auditlog`).
+The data of the infrastructural components (PostgreSQL and RabbitMQ) is stored outside the containers, in bind-mounted folders under `src/.containerdata` (see `docker-compose.yml`). This ensures that this data survives restarts of the containers. The same goes for the audit log files written by the Auditlog service (`src/.containerdata/auditlog`).
 
-> When you upgrade from a Pitstop version before 2.0, delete the complete `src/.containerdata` folder once before starting the application. RabbitMQ 4 can't start on data written by RabbitMQ 3, and the existing event store, outbox and audit log data (written with Newtonsoft.Json) is not migrated. See the [Release notes](Release%20notes) for more info.
+> When you upgrade from a Pitstop version before 2.0, delete the complete `src/.containerdata` folder once before starting the application. RabbitMQ 4 can't start on data written by RabbitMQ 3, and the existing event store, outbox and audit log data (written with Newtonsoft.Json) is not migrated. When you upgrade from a Pitstop version that used SQL Server, delete the `src/.containerdata/sqlserver` folder: it is no longer used. PostgreSQL stores its data in `src/.containerdata/postgres`.
 
 **Base images**  
 All the Pitstop docker images are built based on .NET base images:

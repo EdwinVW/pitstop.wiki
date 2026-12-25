@@ -8,9 +8,9 @@ Execute the following steps to start the application:
    docker-compose up
    ```
 
-   This will start the solution with a single instance of the API services. Docker Compose first starts RabbitMQ and SQL Server and waits until they report *healthy*. Only then the services are started. So don't worry if it takes a little while before you see logging from the services.
+   This will start the solution with a single instance of the API services. Docker Compose first starts RabbitMQ and PostgreSQL and waits until they report *healthy*. Only then the services are started. So don't worry if it takes a little while before you see logging from the services.
 
-> If you upgrade from a previous version of Pitstop, check the [Release notes](Release%20notes) first. You need to rebuild the images and delete the existing RabbitMQ data once.
+> If you upgrade from a previous version of Pitstop, you need to rebuild the images and delete the existing container data once (see the *Volumes* section in [Building the Docker images](Building%20the%20Docker%20images)).
 
 Next steps:
 - Follow the steps described in [Testing the application](Testing%20the%20application) to test the application functionality.

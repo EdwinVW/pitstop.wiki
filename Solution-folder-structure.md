@@ -28,8 +28,8 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 	- **k8s** - the Kubernetes manifest files for running the application on Kubernetes. Manifests with an `-istio` or `-linkerd` postfix are the variants used when running with that service-mesh.  
 		- **scripts** - scripts for starting and stopping the application and some utility scripts.  
 			- **start-all.ps1** / **start-all.sh** and **stop-all.ps1** / **stop-all.sh** : start and stop the entire application. `start-all` requires an argument that specifies the service-mesh to use: `--nomesh`, `--istio` or `--linkerd`.
-			- **start-infra.ps1** / **start-infra.sh** : start only the infrastructural components (RabbitMQ, SQL Server, Seq and the mail-server).
-			- **start-load-test.ps1** / **stop-load-test.ps1** : start and stop a load-test (PowerShell only). The URIs that are called are defined in **loadtest-uris.txt**.
+			- **start-infra.ps1** / **start-infra.sh** : start only the infrastructural components (RabbitMQ, PostgreSQL, Seq and the mail-server).
+			- **start-load-test.ps1** / **start-load-test.sh** and **stop-load-test.ps1** / **stop-load-test.sh** : start and stop a load-test. The URIs that are called are defined in **loadtest-uris.txt**.
 		- **istio** - scripts for running the application with an Istio service-mesh on Kubernetes.  
 			- **install-istio.ps1** / **install-istio.sh** and **uninstall-istio.ps1** / **uninstall-istio.sh** : install / uninstall Istio (the version is defined in **istio-version.txt**).
 			- **disable-default-istio-injection.ps1** / **disable-default-istio-injection.sh** : make sure sidecars are only injected into pods that are annotated for it.
@@ -38,7 +38,6 @@ In all the descriptions on this wiki, I assume that you are working from **Visua
 	- **NotificationService.UnitTests** - the unit-tests for the NotificationService.
 	- **rabbitmq** - the RabbitMQ configuration file (`rabbitmq.conf`) that is used by Docker Compose. It specifies the RabbitMQ credentials (demo only).
 	- **scripts** - several utility scripts.
-		- **ClearDatabases.sql** : a sql script to empty all the SQL databases of the solution (including the outbox tables).
 		- **RebuildAllDockerImages.ps1** / **RebuildAllDockerImages.sh** : do a docker build of the base images and all the projects in the solution. Pass `--no-cache` to build the images without using the docker build cache.
 		- **RemoveUnusedImages.ps1** / **RemoveUnusedImages.sh** : removes "dangling" docker images (without a name).
 		- **StartSolution.ps1** / **StartSolution.sh** : run the project in the background, and start tailing the logs for all the containers. You can crtl-c from viewing the logs, and the the containers keep running.

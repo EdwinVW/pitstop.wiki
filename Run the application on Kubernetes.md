@@ -25,7 +25,7 @@ The start-all script uses the Kubernetes CLI (kubectl) to apply the following Ku
 | pitstop-namespace.yaml | Creates the pitstop namespace |
 | rabbitmq.yaml | Creates the RabbitMQ deployment |
 | logserver.yaml | Creates the Seq deployment |
-| sqlserver.yaml | Creates the SQL Server deployment |
+| postgres.yaml | Creates the PostgreSQL deployment and service (reachable from the host on NodePort 30000) |
 | mailserver.yaml | Creates the Mailserver deployment |
 | invoiceservice.yaml | Creates the InvoiceService deployment |
 | timeservice.yaml | Creates the TimeService deployment |

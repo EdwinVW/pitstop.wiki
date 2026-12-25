@@ -18,8 +18,6 @@ how to use container-technologies like:
 
 and how to implement automated UI tests.
 
-> Pitstop 2.0 is out! See the [Release notes](Release%20notes) for what has changed (and what to do when you upgrade an existing installation).
-
 ![](img/pitstop-garage.png)
 
 > This is an actual garage somewhere in Dresden Germany. Thanks to Thomas Moerkerken for the picture!
